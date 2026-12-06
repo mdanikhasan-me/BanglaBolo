@@ -12,3 +12,12 @@ The original film uses near-black, warm ivory and crimson. The hero now uses tho
 The README still uses the unchanged repository GIF. The site generates an H.264 video from that GIF with scene-cut-aware motion interpolation at 30 fps. Interpolation cannot restore the original 60 fps frames, resolution or audio. If the original MP4 is present under assets, the build uses it instead. The site never changes the downloadable skill package.
 
 Polish pass: Open Design anti-slop rules, Impeccable polish and animation guidance, Unslop by Damir Sokolovsky (CC BY 4.0), Taste and Humanizer 4.0.0. The visual audit and functional checks are separate.
+
+
+## Ambient film refinement
+
+References: [Raycast](https://www.raycast.com/) for restrained red illumination and product hierarchy; [Teenage Engineering OP–XY](https://teenage.engineering/products/op-xy) for precise software-like presentation; [FutureDeluxe for Nothing](https://futuredeluxe.com/work/nothing-a) for a consistent visual world across film and page. Firecrawl and TinyFish were used to find and inspect references. No third-party artwork, source code or branding is copied.
+
+The full hero, including the header, shares one ambient field. Two static gradient planes crossfade their opacity as sampled scene colors change. Four Bengali text elements drift with transform animation only during visible playback. No scroll interception, canvas pixel readback, WebGL, per-frame blur or animation library. The text area has a dark contrast veil. Reduced-motion and data-saving preferences suppress autoplay. The video uses a quality-first H.264 encode with a VP9 fallback; the original MP4 is used directly if supplied in assets. Source GIF resolution and missing audio cannot be restored. The GIF in the public repository remains available, and download controls are hidden as a convenience rather than a security measure. The README and skill archive are unchanged.
+
+Applied Impeccable polish/animate, Open Design anti-slop rules, Unslop (Damir Sokolovsky, CC BY 4.0), and Humanizer 4.0.0. The actual browser and audit results must be reported separately.

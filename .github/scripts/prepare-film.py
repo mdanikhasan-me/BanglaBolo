@@ -17,10 +17,10 @@ if not gif.is_file():
     raise SystemExit(0)
 if gif.stat().st_size < 10000 or gif.read_bytes()[:6] not in (b"GIF87a", b"GIF89a"):
     raise RuntimeError("Invalid montage")
-shutil.copyfile(gif, public / gif.name)
 source = original if original.is_file() else gif
 film = public / "montage.mp4"
 poster = public / "montage-poster.jpg"
+webm = public / "montage.webm"
 def ffmpeg(*args):
     return subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *map(str, args)], check=True)
 duration = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(source)]))
@@ -30,7 +30,8 @@ else:
     # Motion compensation improves temporal cadence, but cannot restore the original frames or soundtrack.
     ffmpeg("-ignore_loop", "1", "-i", source, "-t", f"{duration:.3f}", "-vf",
            "fps=15,tpad=stop_mode=clone:stop_duration=0.2,minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=fdiff:scd_threshold=8",
-           "-an", "-c:v", "libx264", "-preset", "fast", "-crf", "17", "-pix_fmt", "yuv420p", "-movflags", "+faststart", film)
+           "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "10", "-pix_fmt", "yuv420p", "-movflags", "+faststart", film)
+ffmpeg("-i", film, "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "12", "-deadline", "good", "-cpu-used", "4", "-row-mt", "1", "-c:a", "libopus", "-b:a", "160k", webm)
 ffmpeg("-ss", min(17.8, duration - 0.1), "-i", film, "-frames:v", "1", "-q:v", "2", poster)
 # Sample edge colors offline. No live canvas, blur filter or video pixel readback in the browser.
 raw = subprocess.check_output(["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", str(film), "-vf", "fps=4,scale=8:4:flags=area", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"])
@@ -49,7 +50,7 @@ point = '<div class="demo" data-od-id="terminal">'
 if hero not in html or point not in html:
     raise RuntimeError("Hero or terminal missing")
 montage = """<figure class="montage" id="showcase"><div class="film-matte" id="film-matte"><div class="montage-screen">
-<video id="montage-video" controls playsinline muted preload="metadata" poster="assets/montage-poster.jpg" width="768" height="432" aria-label="BanglaBolo short film"><source src="assets/montage.mp4" type="video/mp4"><a href="assets/banglabolo.gif">Open the animation</a></video></div></div>
+<video id="montage-video" controls controlslist="nodownload noremoteplayback" disablepictureinpicture playsinline muted preload="metadata" poster="assets/montage-poster.jpg" width="768" height="432" aria-label="BanglaBolo short film"><source src="assets/montage.mp4" type="video/mp4"><source src="assets/montage.webm" type="video/webm">Your browser does not support video playback.</video></div></div>
 <div class="film-toolbar" id="film-toolbar" hidden>
 <button type="button" id="film-play" aria-label="Play film"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="film-icon" d="M8 5v14l11-7z"/></svg><span>Play</span></button>
 <label class="sr-only" for="film-progress">Film position</label><input id="film-progress" type="range" min="0" max="1000" step="1" value="0" aria-label="Film position">
@@ -58,8 +59,8 @@ montage = """<figure class="montage" id="showcase"><div class="film-matte" id="f
 </div><p class="film-status" id="film-status" role="status" hidden></p>
 <script type="application/json" id="film-colors">""" + json.dumps(frames, separators=(",", ":")) + """</script></figure></section>
 <section class="terminal-feature" id="examples" data-od-id="examples"><h2>Try the examples</h2>"""
-html = html.replace(hero, hero.replace('class="hero"', 'class="hero has-montage"'), 1)
+html = html.replace(hero, hero.replace('class="hero"', 'class="hero has-montage"') + '<div class="ambient-field" aria-hidden="true"><div class="ambient-plane is-active"></div><div class="ambient-plane"></div><div class="ambient-veil"></div></div><div class="glyph-field" aria-hidden="true"><span lang="bn-BD">কথা</span><span lang="bn-BD">ভাষা</span><span lang="bn-BD">অ</span><span lang="bn-BD">বলি</span></div>', 1)
 html = html.replace(point, montage + "\n" + point, 1)
-html = html.replace('Reported by the maintainer. The model, scoring rubric and sample count are not public.', 'The maintainer reports this score. The film illustrates the concept; it is not benchmark evidence. The model, scoring rubric and sample count are not public.')
+
 page.write_text(html, encoding="utf-8")
 print(f"Film ready: {film.stat().st_size:,} bytes; {duration:.2f}s; {len(frames)} matte samples. Original MP4: {original.is_file()}.")
