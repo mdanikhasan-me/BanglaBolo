@@ -88,7 +88,7 @@ point = '<div class="demo" data-od-id="terminal">'
 if hero not in html or point not in html:
     raise RuntimeError("Hero or terminal missing")
 montage = """<figure class="montage" id="showcase"><div class="film-matte" id="film-matte"><div class="montage-screen">
-<video id="montage-video" controls controlslist="nodownload noremoteplayback" disablepictureinpicture playsinline muted preload="auto" poster="assets/montage-poster.jpg" width="__FILM_WIDTH__" height="__FILM_HEIGHT__" data-has-audio="__FILM_AUDIO__" data-source-fps="__FILM_FPS__" data-source-master="__FILM_MASTER__" aria-label="BanglaBolo short film"><source src="assets/montage.mp4" type="video/mp4"><source src="assets/montage.webm" type="video/webm">Your browser does not support video playback.</video></div></div>
+<video id="montage-video" controls controlslist="nodownload noremoteplayback" disablepictureinpicture playsinline muted preload="none" poster="assets/montage-poster.jpg" width="__FILM_WIDTH__" height="__FILM_HEIGHT__" data-has-audio="__FILM_AUDIO__" data-source-fps="__FILM_FPS__" data-source-master="__FILM_MASTER__" aria-label="BanglaBolo short film"><source src="assets/montage.mp4" type="video/mp4"><source src="assets/montage.webm" type="video/webm">Your browser does not support video playback.</video></div></div>
 <div class="film-toolbar" id="film-toolbar" hidden>
 <button type="button" id="film-play" aria-label="Play film"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="film-icon" d="M8 5v14l11-7z"/></svg><span>Play</span></button>
 <label class="sr-only" for="film-progress">Film position</label><input id="film-progress" type="range" min="0" max="1000" step="1" value="0" aria-label="Film position">
@@ -107,6 +107,7 @@ html = html.replace("assets/montage.mp4", "assets/" + film_name).replace("assets
 film.rename(public / film_name)
 webm.rename(public / webm_name)
 film = public / film_name
+html = html.replace("</head>", '<link rel="preload" as="image" href="assets/montage-poster.jpg" fetchpriority="high"></head>', 1)
 page.write_text(html, encoding="utf-8")
 # Exact published skill and references stay synchronized with their source.
 for rel in ("SKILL.md", "references/natural-bangla.md", "references/chat-expressions.md", "references/region-usage.md"):
