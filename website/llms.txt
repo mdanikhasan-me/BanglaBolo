@@ -1,18 +1,29 @@
 # BanglaBolo
 
-> Free, open-source agent skill for natural Bangladeshi Bengali, translation and Banglish conversion.
+> MIT-licensed Bangla writing skill for AI agents, focused on contemporary Bangladeshi Bengali. It edits translated-sounding Bengali, translates text into Bangla, and reconstructs Banglish in Bengali script. It uses the host model, not a separate hosted rewriting API.
 
-- [Website and examples](https://mdanikhasan-me.github.io/BanglaBolo/)
-- [Skill instructions](https://github.com/mdanikhasan-me/BanglaBolo/blob/main/SKILL.md)
-- [Installation and documentation](https://github.com/mdanikhasan-me/BanglaBolo)
-- [Benchmark notes](https://github.com/mdanikhasan-me/BanglaBolo/blob/main/docs/BENCHMARK.md)
-- [Release downloads](https://github.com/mdanikhasan-me/BanglaBolo/releases)
-- [Creator: MD Anik Hasan](https://mdanikhasan.com/)
+## Install and use
 
-The maintainer reports a 95/100 natural-writing score. The methodology has not yet been published. The separate Python checker has 24 unit tests.
+- [Official project](https://mdanikhasan-me.github.io/BanglaBolo/): homepage and interactive examples.
+- [GitHub repository](https://github.com/mdanikhasan-me/BanglaBolo): source, issues and release history.
+- [Installable ZIP](https://github.com/mdanikhasan-me/BanglaBolo/releases/latest/download/banglabolo-skill.zip): skill, references, checker and license only.
+- [SKILL.md](https://mdanikhasan-me.github.io/BanglaBolo/SKILL.md): exact instructions from the repository.
+- [Machine-readable project manifest](https://mdanikhasan-me.github.io/BanglaBolo/skill.json): version, license, capabilities and installation.
 
-## Writing guides
-- [How to humanize AI-generated Bangla](https://mdanikhasan-me.github.io/BanglaBolo/bangla-humanizer/): Examples of natural Bangladeshi Bengali rewrites, with advice on tone, meaning and when to leave a sentence alone.
-- [Convert Banglish to Bengali script](https://mdanikhasan-me.github.io/BanglaBolo/banglish-to-bangla/): How to turn Romanized Bengali into natural Bangla without translating familiar English technical terms unnecessarily.
-- [Bangla writing examples: before and after](https://mdanikhasan-me.github.io/BanglaBolo/bangla-writing-examples/): Nine Bengali editing examples covering everyday speech, customer support, notices, Banglish and software terminology.
-- [Install BanglaBolo in Claude Code and Codex](https://mdanikhasan-me.github.io/BanglaBolo/install-bangla-writing-skill/): Install the free Bengali writing skill using its SKILL.md archive. Includes usage prompts and optional checker information.
+## Documentation
+
+- [How to humanize AI-generated Bangla](https://mdanikhasan-me.github.io/BanglaBolo/bangla-humanizer/): Natural Bangladeshi Bengali editing: preserve meaning, tone and context instead of mechanically replacing words.
+- [Convert Banglish to Bengali script](https://mdanikhasan-me.github.io/BanglaBolo/banglish-to-bangla/): Convert Romanized Bengali into Bangla while preserving meaning, register and familiar technical vocabulary.
+- [Bangla writing examples: before and after](https://mdanikhasan-me.github.io/BanglaBolo/bangla-writing-examples/): Nine Bengali editing examples covering conversation, notices, software, Banglish and customer support.
+- [Install BanglaBolo in Claude Code and Codex](https://mdanikhasan-me.github.io/BanglaBolo/install-bangla-writing-skill/): Download and install the open-source Bengali agent skill, or use the skills CLI.
+- [BanglaBolo skill documentation](https://mdanikhasan-me.github.io/BanglaBolo/skill-documentation/): Read the complete MIT-licensed Bengali writing instructions, including translation, register, meaning preservation and punctuation.
+- [Natural Bangladeshi Bengali: sentence structure](https://mdanikhasan-me.github.io/BanglaBolo/natural-bangla-reference/): Practical before-and-after language examples and common failure modes from the BanglaBolo reference.
+- [Bangla chat expressions and conversational register](https://mdanikhasan-me.github.io/BanglaBolo/bangla-chat-expressions/): Context-sensitive guidance for everyday Bengali messages, acknowledgments and conversational markers.
+- [Bangladeshi and West Bengali word usage](https://mdanikhasan-me.github.io/BanglaBolo/bangla-regional-usage/): Examples of regional vocabulary with caveats about context, genre and speaker preference.
+- [How BanglaBolo is evaluated](https://mdanikhasan-me.github.io/BanglaBolo/evaluation/): Evidence, limitations, a reproducible evaluation protocol and reference examples for assessing natural Bengali writing.
+- [Watch the BanglaBolo introduction](https://mdanikhasan-me.github.io/BanglaBolo/watch/): The original 19-second BanglaBolo short film, showing the skill's approach to natural Bengali.
+- [Curated examples JSON](https://mdanikhasan-me.github.io/BanglaBolo/examples.json): nine illustrative pairs, not independent evaluation data.
+
+## Evidence and limitations
+
+The maintainer reports 95/100 natural-writing quality; the model, sample size, rubric and raw results have not been published. The 24 checker unit tests measure mechanical punctuation and Unicode checks, not writing quality. BanglaBolo is not an AI-detector evasion service. The creator is [MD Anik Hasan](https://mdanikhasan.com/).

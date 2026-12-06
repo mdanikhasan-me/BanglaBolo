@@ -108,4 +108,16 @@ film.rename(public / film_name)
 webm.rename(public / webm_name)
 film = public / film_name
 page.write_text(html, encoding="utf-8")
+# Exact published skill and references stay synchronized with their source.
+for rel in ("SKILL.md", "references/natural-bangla.md", "references/chat-expressions.md", "references/region-usage.md"):
+    dest = root / rel
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(rel, dest)
+watch = root / "watch" / "index.html"
+if watch.is_file():
+    base = "https://mdanikhasan-me.github.io/BanglaBolo/"
+    video_schema = {"@context":"https://schema.org","@type":"VideoObject","name":"BanglaBolo introduction","description":"Short film introducing the BanglaBolo Bengali writing skill and example rewrites.","thumbnailUrl":[base+"assets/montage-poster.jpg"],"uploadDate":"2026-12-06","duration":"PT19.2S","contentUrl":base+"assets/"+film_name,"inLanguage":"en"}
+    watch_html = watch.read_text(encoding="utf-8").replace("__WATCH_MP4__", film_name).replace("__WATCH_WEBM__", webm_name)
+    watch_html = watch_html.replace("</head>", '<script type="application/ld+json">'+json.dumps(video_schema)+'</script></head>', 1)
+    watch.write_text(watch_html, encoding="utf-8")
 print(f"Film ready: {film.stat().st_size:,} bytes; {duration:.2f}s; {len(frames)} matte samples. Original MP4: {original.is_file()}.")

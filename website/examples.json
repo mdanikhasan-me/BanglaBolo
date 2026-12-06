@@ -1,0 +1,63 @@
+{
+  "name": "BanglaBolo curated writing examples",
+  "description": "Illustrative examples; not independently scored or held-out evaluation data.",
+  "language": "bn-BD",
+  "source": "https://github.com/mdanikhasan-me/BanglaBolo/blob/main/README.md",
+  "license": "MIT",
+  "examples": [
+    {
+      "name": "Asking about work",
+      "before": "আমি তোমাকে কাজটি আজ শেষ করতে বলিনি। আমি শুধু জানতে চাইছি কাজটি কখন শেষ হতে পারে।",
+      "after": "আজকে কাজটা শেষ করতে বলি নাই। শুধু জানতে চাইছি যে কখন শেষ হতে পারে?",
+      "note": "The speaker is asking when the work might finish, without imposing a deadline."
+    },
+    {
+      "name": "Making plans",
+      "before": "আমি এখনো নিশ্চিত নই যে আগামীকাল আমি উপস্থিত থাকতে পারব কি না। রাতের মধ্যে তোমাকে জানিয়ে দেব।",
+      "after": "কালকে আসতে পারব কি না এখনো শিওর না। রাতের মধ্যে জানাব।",
+      "note": "The speaker is unsure about tomorrow and will reply tonight."
+    },
+    {
+      "name": "Talking later",
+      "before": "তুমি যদি বর্তমানে ব্যস্ত থাকো, তাহলে আমরা পরবর্তী কোনো সময়ে এই বিষয়টি নিয়ে আলোচনা করতে পারি।",
+      "after": "তুমি এখন ব্যস্ত থাকলে এটা নিয়ে পরে কথা বলতে পারি।",
+      "note": "The offer to talk later stays the same."
+    },
+    {
+      "name": "Application notice",
+      "before": "আবেদন গ্রহণ প্রক্রিয়া এখনো শুরু হয়নি। আবেদন গ্রহণ শুরুর তারিখ পরবর্তীতে জানানো হবে।",
+      "after": "আবেদন নেওয়া এখনো শুরু হয়নি। কবে থেকে আবেদন করা যাবে, তা পরে জানানো হবে।",
+      "note": "The opening date remains unspecified."
+    },
+    {
+      "name": "Customer support",
+      "before": "আপনি যে সমস্যাটির সম্মুখীন হচ্ছেন, সেটি পুনরায় ঘটলে অনুগ্রহপূর্বক আমাদের অবগত করুন।",
+      "after": "সমস্যাটা আবার হলে দয়া করে আমাদের জানাবেন।",
+      "note": "The customer is asked to report the problem if it happens again."
+    },
+    {
+      "name": "Delivery terms",
+      "before": "ঢাকার অভ্যন্তরে ১,০০০ টাকা বা তার বেশি মূল্যের অর্ডারের ক্ষেত্রে বিনা মূল্যে ডেলিভারি সুবিধা প্রযোজ্য।",
+      "after": "ঢাকার মধ্যে ১,০০০ টাকা বা তার বেশি মূল্যের অর্ডারে ডেলিভারি চার্জ লাগবে না।",
+      "note": "The minimum order value and delivery condition stay intact."
+    },
+    {
+      "name": "Software terminology",
+      "before": "সফটওয়্যারটি ইমেইলের খসড়া প্রস্তুত করে সংরক্ষণ করতে সক্ষম। ব্যবহারকারীর অনুমোদন ব্যতীত এটি ইমেইল প্রেরণ করে না।",
+      "after": "সফটওয়্যারটা ইমেইল লিখে ড্রাফট হিসেবে সেভ করে রাখতে পারে। ব্যবহারকারী অনুমতি না দিলে ইমেইল পাঠায় না।",
+      "note": "Draft and save fit the vocabulary of a Bangladeshi software audience."
+    },
+    {
+      "name": "Banglish",
+      "before": "kalke ashbo kina ekhono sure na, raat e janabo.",
+      "after": "কালকে আসব কি না এখনো শিওর না, রাতে জানাব।",
+      "note": "The speaker's uncertainty and mixed-language voice stay intact."
+    },
+    {
+      "name": "Already natural",
+      "before": "আজকে একটু দেরি হবে। বাসায় পৌঁছে জানাব।",
+      "after": "আজকে একটু দেরি হবে। বাসায় পৌঁছে জানাব।",
+      "note": "The original already sounds natural."
+    }
+  ]
+}

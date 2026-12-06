@@ -1,0 +1,28 @@
+{
+  "name": "banglabolo",
+  "displayName": "BanglaBolo",
+  "version": "1.0.0",
+  "description": "MIT-licensed agent skill for writing, editing and translating natural Bangladeshi Bengali, including Banglish.",
+  "license": "MIT",
+  "website": "https://mdanikhasan-me.github.io/BanglaBolo/",
+  "repository": "https://github.com/mdanikhasan-me/BanglaBolo",
+  "skill": "https://mdanikhasan-me.github.io/BanglaBolo/SKILL.md",
+  "download": "https://github.com/mdanikhasan-me/BanglaBolo/releases/latest/download/banglabolo-skill.zip",
+  "documentation": "https://mdanikhasan-me.github.io/BanglaBolo/skill-documentation/",
+  "examples": "https://mdanikhasan-me.github.io/BanglaBolo/examples.json",
+  "evaluation": "https://mdanikhasan-me.github.io/BanglaBolo/evaluation/",
+  "languages": [
+    "bn-BD",
+    "en"
+  ],
+  "format": "Agent Skills",
+  "requiresSeparateApi": false,
+  "optionalChecker": "Python 3.8+",
+  "installation": {
+    "manual": [
+      "~/.claude/skills/banglabolo/",
+      "~/.agents/skills/banglabolo/"
+    ],
+    "cli": "npx skills add mdanikhasan-me/BanglaBolo"
+  }
+}

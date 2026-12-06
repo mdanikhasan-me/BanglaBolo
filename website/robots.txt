@@ -1,3 +1,4 @@
+# This copy documents the project's open-crawl preference. Actual robots.txt enforcement is at the hostname root.
 User-agent: *
 Allow: /
 

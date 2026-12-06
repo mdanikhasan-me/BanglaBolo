@@ -36,6 +36,16 @@ Other skill-capable agents can import the same directory through their own skill
 
 The download contains the skill, its references, the optional checker and the license. It does not contain the website, images or animation. Python is only needed if you want to run the checker.
 
+### Skills CLI
+
+If Node.js is available, install from the repository using the [skills CLI](https://skills.sh/docs/cli):
+
+```sh
+npx skills add mdanikhasan-me/BanglaBolo
+```
+
+Choose your agent when prompted. The ZIP installation above is also available.
+
 ### Regular chat models
 
 Attach [SKILL.md](SKILL.md) to a conversation and ask the model to follow it. Attach the relevant reference file if the task needs more detailed guidance. A chat model without code execution can still follow the language rules, but cannot run the checker.
@@ -199,6 +209,21 @@ Use [banglabolo-skill.zip](https://github.com/mdanikhasan-me/BanglaBolo/releases
 If a line sounds awkward, share the original text, the output, the intended reader and how you would say it instead. Explain any change in meaning or tone. Examples the model should leave unchanged are also useful.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for reporting issues and testing changes.
+
+## Documentation and examples
+
+- [How to humanize AI-generated Bangla](https://mdanikhasan-me.github.io/BanglaBolo/bangla-humanizer/)
+- [Convert Banglish to Bengali script](https://mdanikhasan-me.github.io/BanglaBolo/banglish-to-bangla/)
+- [Bangla writing examples: before and after](https://mdanikhasan-me.github.io/BanglaBolo/bangla-writing-examples/)
+- [Install BanglaBolo in Claude Code and Codex](https://mdanikhasan-me.github.io/BanglaBolo/install-bangla-writing-skill/)
+- [BanglaBolo skill documentation](https://mdanikhasan-me.github.io/BanglaBolo/skill-documentation/)
+- [Natural Bangladeshi Bengali: sentence structure](https://mdanikhasan-me.github.io/BanglaBolo/natural-bangla-reference/)
+- [Bangla chat expressions and conversational register](https://mdanikhasan-me.github.io/BanglaBolo/bangla-chat-expressions/)
+- [Bangladeshi and West Bengali word usage](https://mdanikhasan-me.github.io/BanglaBolo/bangla-regional-usage/)
+- [How BanglaBolo is evaluated](https://mdanikhasan-me.github.io/BanglaBolo/evaluation/)
+- [Watch the BanglaBolo introduction](https://mdanikhasan-me.github.io/BanglaBolo/watch/)
+
+[Machine-readable skill manifest](https://mdanikhasan-me.github.io/BanglaBolo/skill.json) · [Curated examples](https://mdanikhasan-me.github.io/BanglaBolo/examples.json)
 
 ## Creator
 

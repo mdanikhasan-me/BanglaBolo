@@ -1,0 +1,13 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Bengali writing",
+      "description": "Natural Bangladeshi Bengali editing, translation and Banglish conversion.",
+      "skills": [
+        "banglabolo"
+      ]
+    }
+  ]
+}

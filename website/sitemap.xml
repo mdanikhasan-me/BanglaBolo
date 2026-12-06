@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://mdanikhasan-me.github.io/BanglaBolo/</loc></url>
-<url><loc>https://mdanikhasan-me.github.io/BanglaBolo/bangla-humanizer/</loc></url>
-<url><loc>https://mdanikhasan-me.github.io/BanglaBolo/banglish-to-bangla/</loc></url>
-<url><loc>https://mdanikhasan-me.github.io/BanglaBolo/bangla-writing-examples/</loc></url>
-<url><loc>https://mdanikhasan-me.github.io/BanglaBolo/install-bangla-writing-skill/</loc></url>
+  <url><loc>https://mdanikhasan-me.github.io/BanglaBolo/</loc></url>
+  <url><loc>https://mdanikhasan-me.github.io/BanglaBolo/bangla-humanizer/</loc></url>
+  <url><loc>https://mdanikhasan-me.github.io/BanglaBolo/banglish-to-bangla/</loc></url>
+  <url><loc>https://mdanikhasan-me.github.io/BanglaBolo/bangla-writing-examples/</loc></url>
+  <url><loc>https://mdanikhasan-me.github.io/BanglaBolo/install-bangla-writing-skill/</loc></url>
+  <url><loc>https://mdanikhasan-me.github.io/BanglaBolo/skill-documentation/</loc></url>
+  <url><loc>https://mdanikhasan-me.github.io/BanglaBolo/natural-bangla-reference/</loc></url>
+  <url><loc>https://mdanikhasan-me.github.io/BanglaBolo/bangla-chat-expressions/</loc></url>
+  <url><loc>https://mdanikhasan-me.github.io/BanglaBolo/bangla-regional-usage/</loc></url>
+  <url><loc>https://mdanikhasan-me.github.io/BanglaBolo/evaluation/</loc></url>
+  <url><loc>https://mdanikhasan-me.github.io/BanglaBolo/watch/</loc></url>
 </urlset>
