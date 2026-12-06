@@ -26,18 +26,17 @@
 .ambient-plane{position:absolute;inset:0;opacity:0;transition:opacity 320ms linear;background:radial-gradient(ellipse at 77% 46%,#4e1527,transparent 73%);will-change:opacity}
 .ambient-plane.is-active{opacity:1}
 .ambient-veil{position:absolute;inset:0;background:linear-gradient(90deg,#151519f2 0%,#151519c9 25%,#15151945 52%,transparent 72%),linear-gradient(0deg,#151519 0%,transparent 19%,transparent 83%,#15151980 100%);pointer-events:none}
-.glyph-field{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;perspective:900px}
-.glyph-field span{position:absolute;display:block;line-height:1;color:#fff4ef;opacity:.075;font-family:var(--bn);font-size:clamp(46px,7vw,136px);font-weight:600;animation:glyph-drift var(--period,18s) ease-in-out infinite alternate;animation-delay:var(--delay,0s);animation-play-state:paused;transform:translate3d(0,0,0) rotate(var(--angle,0deg))}
-.glyph-field span:nth-child(1){top:12%;left:48%;--angle:-13deg;--period:19s}
-.glyph-field span:nth-child(2){top:13%;right:3%;--angle:11deg;--period:23s;--delay:-9s}
-.glyph-field span:nth-child(3){bottom:9%;left:38%;--angle:-8deg;--period:20s;--delay:-12s}
-.glyph-field span:nth-child(4){bottom:8%;right:8%;--angle:15deg;--period:25s;--delay:-6s}
+.glyph-field{display:flex;align-items:baseline;justify-content:flex-start;gap:clamp(16px,2vw,34px);min-width:0;margin:0 0 clamp(22px,3vh,36px);pointer-events:none;perspective:700px;isolation:isolate}
+.glyph-field span{display:inline-block;font-family:var(--bn);font-size:clamp(27px,3.1vw,59px);font-weight:600;line-height:1.3;letter-spacing:0;color:#bbb3b5;opacity:.6;white-space:nowrap;animation:glyph-drift 10s ease-in-out infinite alternate;animation-play-state:paused}
+.glyph-field span:first-child{color:var(--film-red);opacity:.94;transform:translate3d(0,0,0)}
+.glyph-field span:nth-child(2){font-size:clamp(21px,2.35vw,44px);opacity:.7;animation-delay:-3s}
+.glyph-field span:nth-child(3){font-size:clamp(23px,2.4vw,46px);color:#bcb6ba;opacity:.75;animation-delay:-6s}
 .hero.is-playing .glyph-field span{animation-play-state:running}
-@keyframes glyph-drift{to{transform:translate3d(14px,-20px,22px) rotate(calc(var(--angle) + 8deg)) rotateY(15deg)}}
+@keyframes glyph-drift{from{transform:translate3d(0,0,0) rotateY(-4deg)}to{transform:translate3d(0,-5px,8px) rotateY(5deg)}}
 .montage{min-width:0;margin:0;position:relative;z-index:1}
 .film-matte{padding:0;position:relative;background:transparent}
 .montage-screen{position:relative;aspect-ratio:16/9;background:transparent;min-width:0}
-.montage-screen video{width:100%;height:100%;display:block;object-fit:contain;background:transparent;border:0;mask-image:linear-gradient(90deg,transparent,#000 1.1%,#000 98.9%,transparent);mask-mode:alpha}
+.montage-screen video{width:100%;height:100%;display:block;object-fit:contain;background:transparent;border:0;mask-image:none}
 .montage-screen:fullscreen{background:#000}.montage-screen:fullscreen video{mask-image:none}
 .film-toolbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:12px;min-height:54px;padding-top:9px;color:var(--noir-muted)}
 .film-toolbar button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:44px;background:transparent;color:var(--noir-text);border:0;border-radius:6px;padding:8px;font:700 12px var(--font);transition:background .15s,transform .15s}
@@ -66,13 +65,24 @@
 .install-command{background:#2b2e34;border:1px solid #434750}.installation button{background:#3a3f48}.installation button:hover{background:#4b515d}.installation .try{border-color:#ffffff25}
 .faq{padding-block:clamp(42px,4vw,76px)}.faq,.footer{background:var(--paper)}
 @media(min-width:1500px){.hero.has-montage{padding-top:115px;padding-bottom:70px}}
-@media(max-width:1000px){.hero.has-montage{grid-template-columns:1fr;min-height:0;padding-block:100px 40px;gap:30px}.hero.has-montage .hero-heading{max-width:740px}.hero h1{font-size:clamp(48px,7vw,76px)}.hero.has-montage .hero-intro{margin-top:14px}.ambient-veil{background:linear-gradient(180deg,#151519f2 0%,#151519a8 30%,transparent 63%,#151519 100%)}.glyph-field span:nth-child(1){left:80%;top:20%}.glyph-field span:nth-child(3){left:10%;bottom:4%}}
+@media(max-width:1000px){.hero.has-montage{grid-template-columns:1fr;min-height:0;padding-block:100px 40px;gap:30px}.hero.has-montage .hero-heading{max-width:740px}.hero h1{font-size:clamp(48px,7vw,76px)}.hero.has-montage .hero-intro{margin-top:14px}.ambient-veil{background:linear-gradient(180deg,#151519f2 0%,#151519a8 30%,transparent 63%,#151519 100%)}}
 @media(max-width:650px){:root{--g:18px}.mast{height:64px}.mast .brand{font-size:18px;gap:6px}.mast .brand img{width:31px;height:31px}.mast .links{gap:3px}.mast .nav-external{padding-inline:7px;gap:4px}.mast .nav-download{padding-inline:8px;margin-left:1px;font-size:11px}.mast .nav-download svg{width:15px;height:15px}.nav-skill{display:none}.hero.has-montage{padding-block:88px 35px;gap:24px}.hero h1{font-size:clamp(42px,10vw,62px)}.hero .intro{font-size:16px}.film-toolbar{gap:6px;min-height:48px;padding-top:5px}.film-toolbar button{padding-inline:5px}.film-toolbar button span{font-size:11px}.film-time{font-size:10px}.film-toolbar #film-full span{display:none}.terminal-feature{padding-block:34px}.terminal-feature h2{font-size:34px}.terminal-feature .stage,.terminal-feature .terminal{border-radius:10px}.research .metric{font-size:48px}.benchmark,.checker{padding-block:16px}.checker{padding-left:14px}}
-@media(max-width:470px){.mast .nav-external span{display:none}.mast .nav-external{min-width:36px}.mast .nav-download{min-width:40px}.glyph-field span{font-size:58px}.glyph-field span:nth-child(2),.glyph-field span:nth-child(4){display:none}}
+@media(max-width:470px){.mast .nav-external span{display:none}.mast .nav-external{min-width:36px}.mast .nav-download{min-width:40px}}
 @media(prefers-reduced-motion:reduce){.ambient-plane{transition:none}.glyph-field span{animation:none!important}.hero .hero-heading{animation:none!important}}
 
 /* Narrow phones retain every top-level action without overflow. */
 @media(max-width:359px){.mast{padding-inline:12px;gap:5px}.mast .brand{font-size:16px;gap:4px}.mast .brand img{width:26px;height:26px}.mast .links{gap:2px;min-width:0}.mast .nav-external{min-width:30px;padding-inline:5px}.mast .nav-download{font-size:10px;padding-inline:7px;gap:4px}.mast .nav-download svg{width:13px;height:13px}}
-.montage-screen video:fullscreen{mask-image:none}
+
 .ambient-plane{transition-duration:220ms}
 @media(prefers-reduced-motion:reduce){.ambient-plane{transition:none}}
+
+/* Preserve the source image: illumination belongs behind the film, not on it. */
+.montage-screen video{mask-image:none;filter:none;opacity:1;transform:none;image-rendering:auto}
+.hero.has-montage{gap:clamp(26px,3.5vw,76px);grid-template-columns:minmax(0,.69fr) minmax(0,1.31fr)}
+.hero.has-montage .hero-heading{align-self:center}
+.film-toolbar{grid-template-columns:auto minmax(0,1fr) auto auto auto}
+.film-toolbar input{height:44px}
+#film-audio[hidden]{display:none!important}
+@media(max-width:1000px){.hero.has-montage{grid-template-columns:1fr}.glyph-field{margin-bottom:20px;gap:24px}}
+@media(max-width:650px){.glyph-field{gap:20px;margin-bottom:17px}.glyph-field span{font-size:32px}.glyph-field span:nth-child(2){font-size:25px}.glyph-field span:nth-child(3){font-size:27px}.film-toolbar{grid-template-columns:auto minmax(0,1fr) auto auto auto;gap:4px}.film-toolbar #film-audio span{display:none}}
+@media(prefers-reduced-motion:reduce){.glyph-field span{animation:none!important}}
