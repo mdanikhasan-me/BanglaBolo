@@ -2,7 +2,7 @@
   "name": "banglabolo",
   "displayName": "BanglaBolo",
   "version": "1.0.0",
-  "description": "MIT-licensed agent skill for writing, editing and translating natural Bangladeshi Bengali, including Banglish.",
+  "description": "Free, MIT-licensed Bangla humanizer and writing skill for Claude Code, Codex and other AI agents. Edit, translate and humanize Bangladeshi Bengali, including Banglish.",
   "license": "MIT",
   "website": "https://mdanikhasan-me.github.io/BanglaBolo/",
   "repository": "https://github.com/mdanikhasan-me/BanglaBolo",
@@ -24,5 +24,9 @@
       "~/.agents/skills/banglabolo/"
     ],
     "cli": "npx skills add mdanikhasan-me/BanglaBolo"
+  },
+  "localizedGuides": {
+    "en": "https://mdanikhasan-me.github.io/BanglaBolo/bangla-humanizer/",
+    "bn-BD": "https://mdanikhasan-me.github.io/BanglaBolo/bn/bangla-humanizer/"
   }
 }

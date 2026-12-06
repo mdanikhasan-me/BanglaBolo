@@ -212,6 +212,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for reporting issues and testing changes.
 
 ## Documentation and examples
 
+- [AI দিয়ে লেখা বাংলা স্বাভাবিক করার উপায় (বাংলায় নির্দেশিকা)](https://mdanikhasan-me.github.io/BanglaBolo/bn/bangla-humanizer/)
 - [How to humanize AI-generated Bangla](https://mdanikhasan-me.github.io/BanglaBolo/bangla-humanizer/)
 - [Convert Banglish to Bengali script](https://mdanikhasan-me.github.io/BanglaBolo/banglish-to-bangla/)
 - [Bangla writing examples: before and after](https://mdanikhasan-me.github.io/BanglaBolo/bangla-writing-examples/)

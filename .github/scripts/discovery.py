@@ -44,7 +44,7 @@ def check(ok,label):
     checks.append(bool(ok)); print(("PASS " if ok else "FAIL ")+label)
 def audit():
     titles=set(); descriptions=set(); digest={}; docs={}
-    check(len(URLS)==len(set(URLS))==11,"11 distinct canonical URLs in sitemap")
+    check(len(URLS)==len(set(URLS))==12,"12 distinct canonical URLs in sitemap")
     for url in URLS:
         check(url.startswith(BASE),"project-scope URL: "+url)
         path=disk(url)

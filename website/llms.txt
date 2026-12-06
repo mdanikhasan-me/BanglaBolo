@@ -12,6 +12,8 @@
 
 ## Documentation
 
+- [বাংলায় নির্দেশিকা](https://mdanikhasan-me.github.io/BanglaBolo/bn/bangla-humanizer/): Bangla-language edition of the humanizer guide, with contextual examples and installation advice.
+
 - [How to humanize AI-generated Bangla](https://mdanikhasan-me.github.io/BanglaBolo/bangla-humanizer/): Natural Bangladeshi Bengali editing: preserve meaning, tone and context instead of mechanically replacing words.
 - [Convert Banglish to Bengali script](https://mdanikhasan-me.github.io/BanglaBolo/banglish-to-bangla/): Convert Romanized Bengali into Bangla while preserving meaning, register and familiar technical vocabulary.
 - [Bangla writing examples: before and after](https://mdanikhasan-me.github.io/BanglaBolo/bangla-writing-examples/): Nine Bengali editing examples covering conversation, notices, software, Banglish and customer support.
