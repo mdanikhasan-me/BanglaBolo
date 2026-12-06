@@ -5,3 +5,6 @@ __pycache__/
 .DS_Store
 evals/private/
 evals/rater-*.csv
+
+# Build-generated public mirror; do not let skill scanners import it twice.
+/website/SKILL.md
