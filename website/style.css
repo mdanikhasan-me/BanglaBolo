@@ -70,3 +70,9 @@
 @media(max-width:650px){:root{--g:18px}.mast{height:64px}.mast .brand{font-size:18px;gap:6px}.mast .brand img{width:31px;height:31px}.mast .links{gap:3px}.mast .nav-external{padding-inline:7px;gap:4px}.mast .nav-download{padding-inline:8px;margin-left:1px;font-size:11px}.mast .nav-download svg{width:15px;height:15px}.nav-skill{display:none}.hero.has-montage{padding-block:88px 35px;gap:24px}.hero h1{font-size:clamp(42px,10vw,62px)}.hero .intro{font-size:16px}.film-toolbar{gap:6px;min-height:48px;padding-top:5px}.film-toolbar button{padding-inline:5px}.film-toolbar button span{font-size:11px}.film-time{font-size:10px}.film-toolbar #film-full span{display:none}.terminal-feature{padding-block:34px}.terminal-feature h2{font-size:34px}.terminal-feature .stage,.terminal-feature .terminal{border-radius:10px}.research .metric{font-size:48px}.benchmark,.checker{padding-block:16px}.checker{padding-left:14px}}
 @media(max-width:470px){.mast .nav-external span{display:none}.mast .nav-external{min-width:36px}.mast .nav-download{min-width:40px}.glyph-field span{font-size:58px}.glyph-field span:nth-child(2),.glyph-field span:nth-child(4){display:none}}
 @media(prefers-reduced-motion:reduce){.ambient-plane{transition:none}.glyph-field span{animation:none!important}.hero .hero-heading{animation:none!important}}
+
+/* Narrow phones retain every top-level action without overflow. */
+@media(max-width:359px){.mast{padding-inline:12px;gap:5px}.mast .brand{font-size:16px;gap:4px}.mast .brand img{width:26px;height:26px}.mast .links{gap:2px;min-width:0}.mast .nav-external{min-width:30px;padding-inline:5px}.mast .nav-download{font-size:10px;padding-inline:7px;gap:4px}.mast .nav-download svg{width:13px;height:13px}}
+.montage-screen video:fullscreen{mask-image:none}
+.ambient-plane{transition-duration:220ms}
+@media(prefers-reduced-motion:reduce){.ambient-plane{transition:none}}
