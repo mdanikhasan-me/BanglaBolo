@@ -61,7 +61,7 @@ point = '<div class="demo" data-od-id="terminal">'
 if hero not in html or point not in html:
     raise RuntimeError("Hero or terminal missing")
 montage = """<figure class="montage" id="showcase"><div class="film-matte" id="film-matte"><div class="montage-screen">
-<video id="montage-video" controls controlslist="nodownload noremoteplayback" disablepictureinpicture playsinline muted preload="metadata" poster="assets/montage-poster.jpg" width="""" + str(width) + """" height="""" + str(height) + """" data-has-audio="""" + str(has_audio).lower() + """" aria-label="BanglaBolo short film"><source src="assets/montage.mp4" type="video/mp4"><source src="assets/montage.webm" type="video/webm">Your browser does not support video playback.</video></div></div>
+<video id="montage-video" controls controlslist="nodownload noremoteplayback" disablepictureinpicture playsinline muted preload="metadata" poster="assets/montage-poster.jpg" width="__FILM_WIDTH__" height="__FILM_HEIGHT__" data-has-audio="__FILM_AUDIO__" aria-label="BanglaBolo short film"><source src="assets/montage.mp4" type="video/mp4"><source src="assets/montage.webm" type="video/webm">Your browser does not support video playback.</video></div></div>
 <div class="film-toolbar" id="film-toolbar" hidden>
 <button type="button" id="film-play" aria-label="Play film"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="film-icon" d="M8 5v14l11-7z"/></svg><span>Play</span></button>
 <label class="sr-only" for="film-progress">Film position</label><input id="film-progress" type="range" min="0" max="1000" step="1" value="0" aria-label="Film position">
@@ -73,6 +73,7 @@ montage = """<figure class="montage" id="showcase"><div class="film-matte" id="f
 <section class="terminal-feature" id="examples" data-od-id="examples"><h2>Try the examples</h2>"""
 html = html.replace(hero, hero.replace('class="hero"', 'class="hero has-montage"') + '<div class="ambient-field" aria-hidden="true"><div class="ambient-plane is-active"></div><div class="ambient-plane"></div><div class="ambient-veil"></div></div>', 1)
 html = html.replace('<div class="hero-heading">', '<div class="hero-heading"><div class="glyph-field" aria-hidden="true"><span lang="bn-BD">কথা</span><span lang="bn-BD">ভাষা</span><span lang="bn-BD">ভঙ্গি</span></div>', 1)
+montage = montage.replace("__FILM_WIDTH__", str(width)).replace("__FILM_HEIGHT__", str(height)).replace("__FILM_AUDIO__", str(has_audio).lower())
 html = html.replace(point, montage + "\n" + point, 1)
 
 page.write_text(html, encoding="utf-8")
