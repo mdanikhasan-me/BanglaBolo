@@ -23,7 +23,7 @@ jobs:
           git clone --quiet --filter=blob:none https://github.com/kaankiziltug/logo-design-skill.git "$RUNNER_TEMP/logo"
           git -C "$RUNNER_TEMP/logo" checkout --quiet e9eaddc07895575253d6663320354a708f53e955
       - name: Audit geometric logo
-        run: python3 "$RUNNER_TEMP/logo/skills/logo-design/scripts/svg_audit.py" website/mark.svg --bg "#1738bc"
+        run: python3 "$RUNNER_TEMP/logo/skills/logo-design/scripts/svg_audit.py" website/mark.svg --bg "#fff4eb"
       - name: Run Impeccable detector
         run: |
           npx --yes impeccable@4.13.1 detect website/ --json > impeccable-report.json
