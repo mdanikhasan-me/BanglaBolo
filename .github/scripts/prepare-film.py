@@ -12,10 +12,10 @@ public.mkdir(exist_ok=True)
 shutil.copyfile(assets / "logo.svg", public / "logo.svg")
 gif = assets / "banglabolo.gif"
 original = next((p for p in (assets / "banglabolo-noir.mp4", assets / "banglabolo-film.mp4") if p.is_file()), assets / "banglabolo-noir.mp4")
-if not gif.is_file():
+if not gif.is_file() and not original.is_file():
     print("Shared logo ready; no montage found.")
     raise SystemExit(0)
-if gif.stat().st_size < 10000 or gif.read_bytes()[:6] not in (b"GIF87a", b"GIF89a"):
+if not original.is_file() and (gif.stat().st_size < 10000 or gif.read_bytes()[:6] not in (b"GIF87a", b"GIF89a")):
     raise RuntimeError("Invalid montage")
 source = original if original.is_file() else gif
 film = public / "montage.mp4"
@@ -28,9 +28,9 @@ if original.is_file():
     # Fast-start remux only. Preserve the exact video and audio streams.
     ffmpeg("-i", original, "-map", "0:v:0", "-map", "0:a?", "-c", "copy", "-movflags", "+faststart", film)
 else:
-    # Motion compensation improves temporal cadence, but cannot restore the original frames or soundtrack.
+    # Duplicate frames for compatible cadence; do not synthesize distorted text or pretend this is the 60fps master.
     ffmpeg("-ignore_loop", "1", "-i", source, "-t", f"{duration:.3f}", "-vf",
-           "fps=15,tpad=stop_mode=clone:stop_duration=0.2,minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=fdiff:scd_threshold=8",
+           "fps=30",
            "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "10", "-pix_fmt", "yuv420p", "-movflags", "+faststart", film)
 ffmpeg("-i", film, "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "12", "-deadline", "good", "-cpu-used", "4", "-row-mt", "1", "-c:a", "libopus", "-b:a", "160k", webm)
 meta = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(film)]))
@@ -64,7 +64,7 @@ for i in range(len(samples)):
     light, red, warm = envelope
     # Keep a persistent warm red bed during darker frames; ivory light is
     # intentionally bounded so the headline remains legible.
-    target = [min(.32,.16+red*.55+light*.02),min(.12,.035+light*.10),min(.15,.05+warm*.30)]
+    target = [min(.32,.17+red*.60+light*.02),min(.12,.035+light*.085),min(.15,.05+warm*.28)]
     if frames:
         target = [max(prev-.022,min(prev+.022,value)) for prev,value in zip(frames[-1],target)]
     frames.append([round(v,4) for v in target])
