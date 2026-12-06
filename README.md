@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/logo.svg" alt="BanglaBolo" width="68" height="68"></p>
 
-<!-- banglabolo-montage -->
+<p align="center"><a href="https://mdanikhasan-me.github.io/BanglaBolo/#showcase"><img src="assets/banglabolo.gif" alt="BanglaBolo animated introduction" width="900"></a></p>
 
 # BanglaBolo
 
