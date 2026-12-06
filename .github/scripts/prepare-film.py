@@ -32,7 +32,9 @@ else:
     ffmpeg("-ignore_loop", "1", "-i", source, "-t", f"{duration:.3f}", "-vf",
            "fps=30",
            "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "10", "-pix_fmt", "yuv420p", "-movflags", "+faststart", film)
-ffmpeg("-i", film, "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "12", "-deadline", "good", "-cpu-used", "4", "-row-mt", "1", "-c:a", "libopus", "-b:a", "160k", webm)
+# The original MP4 is the primary source. Produce a compatibility fallback
+# without delaying the entire deployment with a slow archival VP9 encode.
+ffmpeg("-i", film, "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "18", "-deadline", "realtime", "-cpu-used", "8", "-row-mt", "1", "-c:a", "libopus", "-b:a", "160k", webm)
 meta = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(film)]))
 video_info = next(s for s in meta["streams"] if s["codec_type"] == "video")
 width, height = video_info["width"], video_info["height"]
@@ -46,6 +48,10 @@ if original.is_file():
     input_video = next(s for s in original_meta["streams"] if s["codec_type"] == "video")
     for key in ("codec_name", "width", "height", "avg_frame_rate"):
         assert video_info[key] == input_video[key], f"Source video changed: {key}"
+    def stream_hash(path):
+        return subprocess.check_output(["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", str(path), "-map", "0:v:0", "-map", "0:a?", "-c", "copy", "-f", "streamhash", "-hash", "sha256", "-"])
+    assert stream_hash(original) == stream_hash(film), "Original encoded streams changed"
+    print("Original video and audio stream SHA-256 hashes match the primary published MP4.")
 ffmpeg("-ss", min(17.8, duration - 0.1), "-i", film, "-frames:v", "1", "-q:v", "2", poster)
 # Offline ambient envelope: sample full-frame illumination, not just the edges.
 # A weighted temporal window prevents white flashes and abrupt dark cuts from
@@ -82,7 +88,7 @@ point = '<div class="demo" data-od-id="terminal">'
 if hero not in html or point not in html:
     raise RuntimeError("Hero or terminal missing")
 montage = """<figure class="montage" id="showcase"><div class="film-matte" id="film-matte"><div class="montage-screen">
-<video id="montage-video" controls controlslist="nodownload noremoteplayback" disablepictureinpicture playsinline muted preload="auto" poster="assets/montage-poster.jpg" width="__FILM_WIDTH__" height="__FILM_HEIGHT__" data-has-audio="__FILM_AUDIO__" aria-label="BanglaBolo short film"><source src="assets/montage.mp4" type="video/mp4"><source src="assets/montage.webm" type="video/webm">Your browser does not support video playback.</video></div></div>
+<video id="montage-video" controls controlslist="nodownload noremoteplayback" disablepictureinpicture playsinline muted preload="auto" poster="assets/montage-poster.jpg" width="__FILM_WIDTH__" height="__FILM_HEIGHT__" data-has-audio="__FILM_AUDIO__" data-source-fps="__FILM_FPS__" data-source-master="__FILM_MASTER__" aria-label="BanglaBolo short film"><source src="assets/montage.mp4" type="video/mp4"><source src="assets/montage.webm" type="video/webm">Your browser does not support video playback.</video></div></div>
 <div class="film-toolbar" id="film-toolbar" hidden>
 <button type="button" id="film-play" aria-label="Play film"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="film-icon" d="M8 5v14l11-7z"/></svg><span>Play</span></button>
 <label class="sr-only" for="film-progress">Film position</label><input id="film-progress" type="range" min="0" max="1000" step="1" value="0" aria-label="Film position">
@@ -94,7 +100,7 @@ montage = """<figure class="montage" id="showcase"><div class="film-matte" id="f
 <section class="terminal-feature" id="examples" data-od-id="examples"><h2>Try the examples</h2>"""
 html = html.replace(hero, hero.replace('class="hero"', 'class="hero has-montage"') + '<div class="ambient-field" aria-hidden="true"><div class="ambient-bed"></div><div class="ambient-red"></div><div class="ambient-white"></div><div class="ambient-warm"></div><div class="ambient-veil"></div></div><div class="glyph-field" aria-hidden="true"><span lang="bn-BD" style="--x:9%;--y:3%;--size:clamp(46px,6vw,115px);--alpha:.09;--tilt:-13deg;--yaw:-17deg;--duration:23s;--delay:-4s;--tone:#bca4a8">কথা</span><span lang="bn-BD" class="outline" style="--x:39%;--y:7%;--size:clamp(42px,5vw,96px);--alpha:.08;--tilt:9deg;--yaw:24deg;--duration:27s;--delay:-10s;--tone:#eadcdb">ভাষা</span><span lang="bn-BD" class="outline" style="--x:5%;--y:76%;--size:clamp(56px,8vw,150px);--alpha:.065;--tilt:-8deg;--yaw:-25deg;--duration:29s;--delay:-7s;--tone:#d6a3aa">ভঙ্গি</span><span lang="bn-BD" style="--x:31%;--y:82%;--size:clamp(40px,5vw,96px);--alpha:.11;--tilt:18deg;--yaw:12deg;--duration:21s;--delay:-11s;--tone:#e65c77">অ</span><span lang="bn-BD" class="outline" style="--x:82%;--y:1%;--size:clamp(40px,6vw,106px);--alpha:.075;--tilt:12deg;--yaw:-18deg;--duration:26s;--delay:-8s;--tone:#c9afb4">বলতে</span><span lang="bn-BD" style="--x:77%;--y:82%;--size:clamp(42px,6vw,120px);--alpha:.075;--tilt:-12deg;--yaw:20deg;--duration:24s;--delay:-5s;--tone:#d6a3aa">শব্দ</span><span lang="bn-BD" style="--x:95%;--y:48%;--size:clamp(36px,5vw,85px);--alpha:.075;--tilt:8deg;--yaw:-20deg;--duration:28s;--delay:-9s;--tone:#e65c77">ম</span></div>', 1)
 
-montage = montage.replace("__FILM_WIDTH__", str(width)).replace("__FILM_HEIGHT__", str(height)).replace("__FILM_AUDIO__", str(has_audio).lower())
+montage = montage.replace("__FILM_WIDTH__", str(width)).replace("__FILM_HEIGHT__", str(height)).replace("__FILM_AUDIO__", str(has_audio).lower()).replace("__FILM_FPS__", video_info["avg_frame_rate"]).replace("__FILM_MASTER__", str(original.is_file()).lower())
 html = html.replace(point, montage + "\n" + point, 1)
 
 html = html.replace("assets/montage.mp4", "assets/" + film_name).replace("assets/montage.webm", "assets/" + webm_name)
