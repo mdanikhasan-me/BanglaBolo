@@ -5,6 +5,6 @@ The red-room design uses warm ivory, cherry red and dark plum. The wide terminal
 Taste, Impeccable, Unslop (Damir Sokolovsky, CC BY 4.0), Open Design, Humanizer 4.0.0, BanglaBolo, SEO Audit, Vercel Web Interface Guidelines and Logo Design were consulted. The browser suite checks the viewport, fixed geometry, text fit, wheel events, navigation and clipboard. Design audit workflows execute the actual Taste gate, Impeccable detector and SVG audit; report their results separately from functional tests. The previous audit did not pass. The 95/100 benchmark is maintainer-reported; its methodology remains unpublished.
 
 
-## Film
+## Shared media
 
-The 19.2-second BanglaBolo Noir montage belongs immediately after the interactive terminal, before the research section. The build inserts the player only when `website/banglabolo-film.mp4` exists, extracting the poster from the closing identity frame. The video is user-initiated and uses `preload="none"`, native controls and a reserved 16:9 aspect ratio. The film's graphics are illustrative rather than independently measured benchmark results.
+The approved logo lives in `assets/logo.svg`. The complete montage belongs in `assets/banglabolo.gif`. GitHub Pages copies those files into the public assets directory. When the animation exists, its own poster and a play control become the main hero visual, with the interactive terminal in the next section. The GIF does not download until playback is requested. The README uses the same GIF directly. The release archive contains only the installable skill, references, checker and license.

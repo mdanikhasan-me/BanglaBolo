@@ -29,6 +29,18 @@ jobs:
         run: |
           git archive --format=zip --prefix=banglabolo/ --output=banglabolo-skill.zip HEAD SKILL.md references scripts LICENSE
           sha256sum banglabolo-skill.zip > banglabolo-skill.zip.sha256
+      - name: Verify the skill archive
+        run: |
+          python - <<'PY'
+          from zipfile import ZipFile
+          with ZipFile('banglabolo-skill.zip') as archive:
+              names = archive.namelist()
+              assert 'banglabolo/SKILL.md' in names
+              allowed = {'banglabolo/', 'banglabolo/SKILL.md', 'banglabolo/LICENSE'}
+              assert all(n in allowed or n.startswith(('banglabolo/references/', 'banglabolo/scripts/')) for n in names), names
+              assert not any(n.lower().endswith(('.gif', '.mp4', '.svg', '.png', '.jpg', '.webm')) for n in names), names
+              print('\n'.join(names))
+          PY
       - name: Publish first release
         env:
           GH_TOKEN: ${{ github.token }}

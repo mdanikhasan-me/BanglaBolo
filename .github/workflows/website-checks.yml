@@ -2,7 +2,7 @@ name: Website browser checks
 on:
   push:
     branches: [main]
-    paths: ['website/**', 'website-tests/**', '.github/workflows/website-checks.yml']
+    paths: ['website/**', 'assets/**', 'website-tests/**', '.github/scripts/prepare-film.py', '.github/workflows/website-checks.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,6 +20,12 @@ jobs:
         run: |
           npm install --no-save playwright@1.51.1
           npx playwright install --with-deps chromium
+      - name: Stage shared assets
+        run: |
+          if [ -f assets/banglabolo.gif ] && ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
+          python3 .github/scripts/prepare-film.py
       - name: Check layouts and interactions
         run: node website-tests/smoke.mjs
       - name: Save browser screenshots

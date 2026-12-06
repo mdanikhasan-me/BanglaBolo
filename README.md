@@ -1,4 +1,6 @@
-<!-- Header GIF: upload assets/banglabolo.gif and restore the image here. -->
+<p align="center"><img src="assets/logo.svg" alt="BanglaBolo" width="68" height="68"></p>
+
+<!-- banglabolo-montage -->
 
 # BanglaBolo
 
@@ -9,11 +11,54 @@
 [![Checker: Python](assets/badges/checker.svg)](#punctuation-checker)
 [![Checker: 24 tests](assets/badges/tests.svg)](#testing)
 
-[Examples](#before-and-after) · [Installation](#installation) · [Usage](#usage) · [Testing](#testing) · [Releases](https://github.com/mdanikhasan-me/BanglaBolo/releases) · [Website](https://mdanikhasan-me.github.io/BanglaBolo/)
+[Download skill](https://github.com/mdanikhasan-me/BanglaBolo/releases/latest/download/banglabolo-skill.zip) · [Installation](#installation) · [Examples](#before-and-after) · [Usage](#usage) · [Website](https://mdanikhasan-me.github.io/BanglaBolo/) · [Releases](https://github.com/mdanikhasan-me/BanglaBolo/releases)
 
 Bengali written by language models often sounds translated, even when the grammar is right. BanglaBolo helps Claude Code, Codex and other skill-capable agents write natural Bangla for readers in Bangladesh. It covers everyday conversation, formal Bengali, software terminology and Banglish.
 
 Use it to rewrite AI-generated Bengali, translate into Bangla or turn Banglish into Bengali script. It works with your existing model and needs no separate API.
+
+## Installation
+
+BanglaBolo follows the [Agent Skills](https://agentskills.io/) format. Keep the skill file, reference files and checker together in one directory named `banglabolo`.
+
+### Claude Code and Codex
+
+1. [Download `banglabolo-skill.zip`](https://github.com/mdanikhasan-me/BanglaBolo/releases/latest/download/banglabolo-skill.zip).
+2. Extract the archive.
+3. Move the extracted `banglabolo` directory into the appropriate personal skill directory. On Windows, `~` refers to your user profile directory.
+
+| Agent | Personal skill directory |
+| --- | --- |
+| Claude Code | `~/.claude/skills/banglabolo/` |
+| Codex | `~/.agents/skills/banglabolo/` |
+
+Other skill-capable agents can import the same directory through their own skill management interface. Installation and automatic activation depend on the host and its version.
+
+The download contains the skill, its references, the optional checker and the license. It does not contain the website, images or animation. Python is only needed if you want to run the checker.
+
+### Regular chat models
+
+Attach [SKILL.md](SKILL.md) to a conversation and ask the model to follow it. Attach the relevant reference file if the task needs more detailed guidance. A chat model without code execution can still follow the language rules, but cannot run the checker.
+
+## Usage
+
+Ask your agent to use BanglaBolo, then specify the intended reader and what you want done. If the relationship between the speaker and reader is clear from the source, you do not need to spell it out.
+
+```text
+Use BanglaBolo to rewrite this message for a friend in Bangladesh.
+Keep the meaning and the casual tone.
+```
+
+```text
+Translate this product description into natural Bangladeshi Bengali.
+Keep every price, condition and technical specification unchanged.
+```
+
+```text
+Use BanglaBolo to edit this notice. Keep it professional and easy
+to understand. Leave any sentences that are already natural unchanged.
+```
+
 
 ## Before and after
 
@@ -58,52 +103,6 @@ The second example needs no editing. BanglaBolo should preserve text that alread
 | Banglish | Convert Roman-script Bengali into Bengali script while retaining English terms where appropriate. |
 | Meaning preservation | Keep dates, prices, conditions, uncertainty, negation, permissions and tone intact. |
 | Punctuation | Apply Bengali punctuation and Unicode rules; optionally run the supplied checker. |
-
-## Installation
-
-BanglaBolo follows the [Agent Skills](https://agentskills.io/) format. Keep the skill file, reference files and checker together in one directory named `banglabolo`.
-
-### Claude Code and Codex
-
-Download `banglabolo-skill.zip` from the [latest release](https://github.com/mdanikhasan-me/BanglaBolo/releases/latest) and extract it. Alternatively, clone the repository:
-
-```sh
-git clone https://github.com/mdanikhasan-me/BanglaBolo.git banglabolo
-```
-
-Place the `banglabolo` directory in the appropriate personal skill directory. On Windows, `~` refers to your user profile directory.
-
-| Agent | Personal skill directory |
-| --- | --- |
-| Claude Code | `~/.claude/skills/banglabolo/` |
-| Codex | `~/.agents/skills/banglabolo/` |
-
-Other skill-capable agents can import the same directory through their own skill management interface. Installation and automatic activation depend on the host and its version.
-
-No Python installation is needed to use the writing instructions. Python is needed only for the optional punctuation checker.
-
-### Regular chat models
-
-Attach [SKILL.md](SKILL.md) to a conversation and ask the model to follow it. Attach the relevant reference file if the task needs more detailed guidance. A chat model without code execution can still follow the language rules, but cannot run the checker.
-
-## Usage
-
-Ask your agent to use BanglaBolo, then specify the intended reader and what you want done. If the relationship between the speaker and reader is clear from the source, you do not need to spell it out.
-
-```text
-Use BanglaBolo to rewrite this message for a friend in Bangladesh.
-Keep the meaning and the casual tone.
-```
-
-```text
-Translate this product description into natural Bangladeshi Bengali.
-Keep every price, condition and technical specification unchanged.
-```
-
-```text
-Use BanglaBolo to edit this notice. Keep it professional and easy
-to understand. Leave any sentences that are already natural unchanged.
-```
 
 ## How it works
 
@@ -193,7 +192,7 @@ The maintainer reports a natural-writing score of 95/100. See [benchmark notes](
 
 ## Downloads and releases
 
-The [Releases page](https://github.com/mdanikhasan-me/BanglaBolo/releases) contains a ZIP of the installable skill, its references, the optional checker and the license. The source archives also include the documentation and tests.
+Use [banglabolo-skill.zip](https://github.com/mdanikhasan-me/BanglaBolo/releases/latest/download/banglabolo-skill.zip) to install BanglaBolo. GitHub's automatically generated source archives are for development and include the rest of the repository. The installable ZIP excludes the website and all promotional media.
 
 ## Contributing
 
