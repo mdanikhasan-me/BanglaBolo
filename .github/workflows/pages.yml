@@ -2,7 +2,7 @@ name: Deploy BanglaBolo website
 on:
   push:
     branches: [main]
-    paths: ['website/**', 'assets/**', '.github/workflows/pages.yml', '.github/scripts/prepare-film.py']
+    paths: ['website/**', 'assets/**', '.github/workflows/pages.yml', '.github/scripts/prepare-film.py', '.github/scripts/discovery.py', 'SKILL.md', 'references/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -36,6 +36,10 @@ jobs:
             sudo apt-get install -y -qq ffmpeg
           fi
           python3 .github/scripts/prepare-film.py
+      - name: Verify crawlable discovery assets
+        run: python3 .github/scripts/discovery.py audit
+      - name: Read previous published discovery manifest
+        run: python3 .github/scripts/discovery.py snapshot
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
@@ -67,3 +71,6 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
+      - name: Verify public discovery pages and notify IndexNow
+        if: steps.deployment.outcome == 'success' || steps.retry.outcome == 'success'
+        run: python3 .github/scripts/discovery.py submit

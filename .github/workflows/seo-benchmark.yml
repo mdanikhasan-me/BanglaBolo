@@ -1,0 +1,47 @@
+name: Search and page-quality benchmark
+on:
+  push:
+    branches: [main]
+    paths: ['website/**', '.github/scripts/**', '.github/workflows/seo-benchmark.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build website
+        run: |
+          python3 .github/scripts/prepare-film.py
+          python3 .github/scripts/discovery.py audit
+      - name: Run Lighthouse on mobile homepage and documentation
+        run: |
+          npm install --no-save lighthouse@12
+          mkdir -p seo-review
+          python3 -m http.server 8765 --directory website >/tmp/seo-http.log 2>&1 &
+          for i in $(seq 1 10); do curl -fsS http://localhost:8765/ >/dev/null && break; sleep 1; done
+          for page in home skill-documentation bangla-humanizer; do
+            suffix="$page/"
+            if [ "$page" = home ]; then suffix=""; fi
+            npx lighthouse "http://localhost:8765/$suffix" --chrome-flags="--headless --no-sandbox" --only-categories=seo,accessibility,performance --output=json --output-path="seo-review/$page.json" --quiet
+          done
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          for f in Path("seo-review").glob("*.json"):
+              d=json.loads(f.read_text())
+              print("LIGHTHOUSE",f.stem,{k:round(v["score"]*100) if v["score"] is not None else None for k,v in d["categories"].items()})
+              for a in d["categories"]["seo"]["auditRefs"]:
+                  audit=d["audits"][a["id"]]
+                  if audit.get("score")==0: print("SEO FAIL",audit["id"],audit.get("description",""))
+          PY
+      - name: Save measured reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-search-benchmark
+          path: seo-review/

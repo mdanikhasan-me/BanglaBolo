@@ -2,7 +2,7 @@ name: Website browser checks
 on:
   push:
     branches: [main]
-    paths: ['website/**', 'assets/**', 'website-tests/**', '.github/scripts/prepare-film.py', '.github/workflows/website-checks.yml']
+    paths: ['website/**', 'assets/**', 'website-tests/**', '.github/scripts/prepare-film.py', '.github/scripts/discovery.py', 'SKILL.md', 'references/**', '.github/workflows/website-checks.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,6 +26,8 @@ jobs:
             sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           fi
           python3 .github/scripts/prepare-film.py
+      - name: Verify discovery assets
+        run: python3 .github/scripts/discovery.py audit
       - name: Check layouts and interactions
         run: node website-tests/smoke.mjs
       - name: Save browser screenshots

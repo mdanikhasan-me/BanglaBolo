@@ -116,7 +116,7 @@ for rel in ("SKILL.md", "references/natural-bangla.md", "references/chat-express
 watch = root / "watch" / "index.html"
 if watch.is_file():
     base = "https://mdanikhasan-me.github.io/BanglaBolo/"
-    video_schema = {"@context":"https://schema.org","@type":"VideoObject","name":"BanglaBolo introduction","description":"Short film introducing the BanglaBolo Bengali writing skill and example rewrites.","thumbnailUrl":[base+"assets/montage-poster.jpg"],"uploadDate":"2026-12-06","duration":"PT19.2S","contentUrl":base+"assets/"+film_name,"inLanguage":"en"}
+    video_schema = {"@context":"https://schema.org","@type":"VideoObject","@id":base+"watch/#video","name":"BanglaBolo introduction","description":"Short film introducing the BanglaBolo Bengali writing skill and example rewrites.","thumbnailUrl":[base+"assets/montage-poster.jpg"],"uploadDate":"2026-12-06","duration":"PT19.2S","contentUrl":base+"assets/"+film_name,"inLanguage":"en"}
     watch_html = watch.read_text(encoding="utf-8").replace("__WATCH_MP4__", film_name).replace("__WATCH_WEBM__", webm_name)
     watch_html = watch_html.replace("</head>", '<script type="application/ld+json">'+json.dumps(video_schema)+'</script></head>', 1)
     watch.write_text(watch_html, encoding="utf-8")
