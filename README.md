@@ -9,7 +9,7 @@
 [![Checker: Python](assets/badges/checker.svg)](#punctuation-checker)
 [![Checker: 24 tests](assets/badges/tests.svg)](#testing)
 
-[Examples](#before-and-after) · [Installation](#installation) · [Usage](#usage) · [Testing](#testing) · [Releases](https://github.com/mdanikhasan-me/BanglaBolo/releases)
+[Examples](#before-and-after) · [Installation](#installation) · [Usage](#usage) · [Testing](#testing) · [Releases](https://github.com/mdanikhasan-me/BanglaBolo/releases) · [Website](https://mdanikhasan-me.github.io/BanglaBolo/)
 
 Bengali written by language models often sounds translated, even when the grammar is right. BanglaBolo helps Claude Code, Codex and other skill-capable agents write natural Bangla for readers in Bangladesh. It covers everyday conversation, formal Bengali, software terminology and Banglish.
 
@@ -177,7 +177,7 @@ python -m unittest discover -s tests -v
 
 The test suite contains 24 unit tests for the checker. To evaluate writing quality, compare the same model with and without BanglaBolo under identical prompts and settings, then ask Bangladeshi readers to assess naturalness, register and meaning preservation without knowing which output used the skill.
 
-The checker tests measure punctuation and Unicode handling. Bengali writing quality depends on the model and still needs independent native-reader evaluation. See the [test runs](https://github.com/mdanikhasan-me/BanglaBolo/actions/workflows/checker.yml).
+The maintainer reports a natural-writing score of 95/100. See [benchmark notes](docs/BENCHMARK.md) for its current evidence and limitations. The checker tests measure punctuation and Unicode handling; they are separate from the writing score. See the [test runs](https://github.com/mdanikhasan-me/BanglaBolo/actions/workflows/checker.yml).
 
 ## Repository structure
 

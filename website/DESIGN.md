@@ -1,3 +1,5 @@
-# BanglaBolo website
+# Website design
 
-Use an editorial type hierarchy, warm paper, ink and a single deep green accent. The Bengali specimen is the central visual. Keep sample text selectable, use visible keyboard focus and respect reduced-motion preferences. The layout follows Open Design's minimalist, typography, color, anti-AI-slop and accessibility guidance. The website has no runtime AI feature; examples are drawn from the README.
+The writing desk is the central visual: two sheets show real Bengali examples in perspective. A selection animates the rewritten sheet and preserves both texts. Pointer tilt is optional, and reduced motion keeps the composition static. Use fluid page gutters and no section navbar. Keep the contrast between ink, paper and the lime foreground sheet; do not spread decorative color across the interface.
+
+Design guidance: Open Design's craft rules, Impeccable's layout, motion and polish playbooks, and Damir Sokolovsky's Unslop (CC BY 4.0). English copy reviewed using Humanizer 4.0.0. Native application execution and browser capture are not implied.
