@@ -31,3 +31,8 @@ The three Bengali words কথা, ভাষা, ভঙ্গি form a delibera
 ## Stable ambient illumination
 
 The earlier alternation of two fading gradients could visibly dim between scenes. The new effect maintains a permanent red light bed and three fixed color fields. Their opacity follows a full-frame, offline-sampled luminance and chroma envelope with a nine-sample temporal filter and a capped change rate. The only animated property is layer opacity; the video receives no mask or filter. The backdrop remains behind a readability veil. This deliberately smooths very brief white flashes rather than matching their brightness exactly.
+
+
+## Quiet hero and reading-focused comparison
+
+Remove fake commands, locale and example counters, decorative indicator dots, and redundant terminal status bar. Keep macOS-inspired window controls and the actual example selector, stable before/after panes, replay and copy. English labels use the same sans-serif family as the rest of the site. Seven restrained, asymmetrically placed Bengali elements form a deterministic background composition with CSS perspective. No glyphs overlay the film or copy. Ambient light is deliberately muted and has a user-accessible off switch; reduced motion defaults it off. Source fidelity remains the original-MP4-first remux path. No new animation dependencies.

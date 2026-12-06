@@ -64,12 +64,12 @@ for i in range(len(samples)):
     light, red, warm = envelope
     # Keep a persistent warm red bed during darker frames; ivory light is
     # intentionally bounded so the headline remains legible.
-    target = [min(.60,.24+red*1.20+light*.07),min(.62,.10+light*.68),min(.34,.10+warm*.75)]
+    target = [min(.32,.16+red*.55+light*.02),min(.12,.035+light*.10),min(.15,.05+warm*.30)]
     if frames:
-        target = [max(prev-.065,min(prev+.065,value)) for prev,value in zip(frames[-1],target)]
+        target = [max(prev-.022,min(prev+.022,value)) for prev,value in zip(frames[-1],target)]
     frames.append([round(v,4) for v in target])
-assert all(.09 <= v <= .65 for frame in frames for v in frame)
-assert all(abs(a-b)<=.066 for x,y in zip(frames,frames[1:]) for a,b in zip(x,y))
+assert all(.03 <= v <= .32 for frame in frames for v in frame)
+assert all(abs(a-b)<=.023 for x,y in zip(frames,frames[1:]) for a,b in zip(x,y))
 if not frames or not poster.is_file():
     raise RuntimeError("Montage assets missing")
 page = root / "index.html"
@@ -85,12 +85,12 @@ montage = """<figure class="montage" id="showcase"><div class="film-matte" id="f
 <label class="sr-only" for="film-progress">Film position</label><input id="film-progress" type="range" min="0" max="1000" step="1" value="0" aria-label="Film position">
 <span id="film-time" class="film-time">0:00 / 0:19</span>
 <button type="button" id="film-audio" aria-label="Unmute film" hidden><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l5 6m0-6-5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sound off</span></button>
-<button type="button" id="film-full" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Full screen</span></button>
+<button type="button" id="film-light" aria-label="Turn ambient light off" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Ambient</span></button><button type="button" id="film-full" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Full screen</span></button>
 </div><p class="film-status" id="film-status" role="status" hidden></p>
 <script type="application/json" id="film-colors">""" + json.dumps(frames, separators=(",", ":")) + """</script></figure></section>
 <section class="terminal-feature" id="examples" data-od-id="examples"><h2>Try the examples</h2>"""
-html = html.replace(hero, hero.replace('class="hero"', 'class="hero has-montage"') + '<div class="ambient-field" aria-hidden="true"><div class="ambient-bed"></div><div class="ambient-red"></div><div class="ambient-white"></div><div class="ambient-warm"></div><div class="ambient-veil"></div></div>', 1)
-html = html.replace('<div class="hero-heading">', '<div class="hero-heading"><div class="glyph-field" aria-hidden="true"><span lang="bn-BD">কথা</span><span lang="bn-BD">ভাষা</span><span lang="bn-BD">ভঙ্গি</span></div>', 1)
+html = html.replace(hero, hero.replace('class="hero"', 'class="hero has-montage"') + '<div class="ambient-field" aria-hidden="true"><div class="ambient-bed"></div><div class="ambient-red"></div><div class="ambient-white"></div><div class="ambient-warm"></div><div class="ambient-veil"></div></div><div class="glyph-field" aria-hidden="true"><span lang="bn-BD" style="--x:9%;--y:3%;--size:clamp(46px,6vw,115px);--alpha:.09;--tilt:-13deg;--yaw:-17deg;--duration:23s;--delay:-4s;--tone:#bca4a8">কথা</span><span lang="bn-BD" class="outline" style="--x:39%;--y:7%;--size:clamp(42px,5vw,96px);--alpha:.08;--tilt:9deg;--yaw:24deg;--duration:27s;--delay:-10s;--tone:#eadcdb">ভাষা</span><span lang="bn-BD" class="outline" style="--x:5%;--y:76%;--size:clamp(56px,8vw,150px);--alpha:.065;--tilt:-8deg;--yaw:-25deg;--duration:29s;--delay:-7s;--tone:#d6a3aa">ভঙ্গি</span><span lang="bn-BD" style="--x:31%;--y:82%;--size:clamp(40px,5vw,96px);--alpha:.11;--tilt:18deg;--yaw:12deg;--duration:21s;--delay:-11s;--tone:#e65c77">অ</span><span lang="bn-BD" class="outline" style="--x:82%;--y:1%;--size:clamp(40px,6vw,106px);--alpha:.075;--tilt:12deg;--yaw:-18deg;--duration:26s;--delay:-8s;--tone:#c9afb4">বলতে</span><span lang="bn-BD" style="--x:77%;--y:82%;--size:clamp(42px,6vw,120px);--alpha:.075;--tilt:-12deg;--yaw:20deg;--duration:24s;--delay:-5s;--tone:#d6a3aa">শব্দ</span><span lang="bn-BD" style="--x:95%;--y:48%;--size:clamp(36px,5vw,85px);--alpha:.075;--tilt:8deg;--yaw:-20deg;--duration:28s;--delay:-9s;--tone:#e65c77">ম</span></div>', 1)
+
 montage = montage.replace("__FILM_WIDTH__", str(width)).replace("__FILM_HEIGHT__", str(height)).replace("__FILM_AUDIO__", str(has_audio).lower())
 html = html.replace(point, montage + "\n" + point, 1)
 
