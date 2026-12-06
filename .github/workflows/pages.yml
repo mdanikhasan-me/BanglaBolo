@@ -23,6 +23,12 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Render social preview
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq librsvg2-bin fonts-dejavu-core
+          rsvg-convert website/share.svg -o website/share.png
+          test -s website/share.png
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:

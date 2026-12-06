@@ -201,6 +201,10 @@ If a line sounds awkward, share the original text, the output, the intended read
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for reporting issues and testing changes.
 
+## Creator
+
+BanglaBolo is maintained by [MD Anik Hasan](https://mdanikhasan.com/).
+
 ## License
 
 Released under the [MIT License](LICENSE).

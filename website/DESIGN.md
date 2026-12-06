@@ -1,7 +1,5 @@
-# BanglaBolo website design
+# Website design
 
-**Direction:** high contrast, calm movement. Near-black and warm paper create the reading surface; vermilion is reserved for the primary action and the language demonstration. The page uses the full monitor width with equal fluid gutters. There is no section navbar.
+A restrained pine-green and warm-paper interface with a single writing editor as the main visual. Use a vector mark, fluid gutters, simple surfaces and one accent. Text is real selectable HTML, not a screenshot. User-triggered transitions use opacity and transform; no scroll interception, pointer tilt, continuous animation or JS animation library. The Bengali page and examples are available in the initial HTML.
 
-The writing desk shows actual before-and-after examples. A selection and Replay animate the rewritten sheet in depth; there is no pointer tilt or autoplay. A separate language section lets readers switch one example from আবেদন গ্রহণ to আবেদন নেওয়া. The archive contains all nine comparisons as text.
-
-Taste 2.5.1 (software page), Open Design craft rules, Impeccable layout and motion guidance, Unslop by Damir Sokolovsky (CC BY 4.0), and English Humanizer 4.0.0 informed this revision. The native Taste finish gate and application-specific detectors were not run. Browser smoke tests are provided separately in `website-tests/smoke.mjs`.
+Design guidance: Taste, Open Design, Impeccable and Unslop by Damir Sokolovsky (CC BY 4.0). English copy follows Humanizer 4.0.0. The Bengali copy follows BanglaBolo's natural-language rules.

@@ -1,0 +1,13 @@
+# BanglaBolo
+
+> Open-source agent skill for natural Bangladeshi Bengali, translation and Banglish conversion.
+
+- [English website](https://mdanikhasan-me.github.io/BanglaBolo/)
+- [বাংলা](https://mdanikhasan-me.github.io/BanglaBolo/bn/)
+- [Skill instructions](https://github.com/mdanikhasan-me/BanglaBolo/blob/main/SKILL.md)
+- [README and examples](https://github.com/mdanikhasan-me/BanglaBolo)
+- [Benchmark notes](https://github.com/mdanikhasan-me/BanglaBolo/blob/main/docs/BENCHMARK.md)
+- [Releases](https://github.com/mdanikhasan-me/BanglaBolo/releases)
+- [Creator: MD Anik Hasan](https://mdanikhasan.com/)
+
+The maintainer reports a 95/100 natural-writing score; methodology is not yet published. The separate Python checker has 24 unit tests.
