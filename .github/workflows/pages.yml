@@ -2,7 +2,7 @@ name: Deploy BanglaBolo website
 on:
   push:
     branches: [main]
-    paths: ['website/**', '.github/workflows/pages.yml']
+    paths: ['website/**', '.github/workflows/pages.yml', '.github/scripts/prepare-film.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,6 +30,12 @@ jobs:
           sudo apt-get install -y -qq librsvg2-bin fonts-dejavu-core
           rsvg-convert website/share.svg -o website/share.png
           test -s website/share.png
+      - name: Prepare film if available
+        run: |
+          if [ -f website/banglabolo-film.mp4 ] && ! command -v ffmpeg >/dev/null; then
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          python3 .github/scripts/prepare-film.py
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
