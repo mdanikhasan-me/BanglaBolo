@@ -16,6 +16,10 @@ jobs:
           node-version: '22'
       - name: Build website
         run: |
+          if ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
           python3 .github/scripts/prepare-film.py
           python3 .github/scripts/discovery.py audit
       - name: Run Lighthouse on mobile homepage and documentation
