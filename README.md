@@ -46,6 +46,8 @@ npx skills add mdanikhasan-me/BanglaBolo
 
 Choose your agent when prompted. The ZIP installation above is also available.
 
+The website also exposes a [project-scoped Agent Skills discovery index](https://mdanikhasan-me.github.io/BanglaBolo/.well-known/agent-skills/index.json) with a SHA-256-verified archive for compatible clients.
+
 ### Regular chat models
 
 Attach [SKILL.md](SKILL.md) to a conversation and ask the model to follow it. Attach the relevant reference file if the task needs more detailed guidance. A chat model without code execution can still follow the language rules, but cannot run the checker.

@@ -231,3 +231,5 @@ The Python checker has 24 unit tests covering punctuation and Unicode. Those tes
 
 - [Free Bangla punctuation checker](https://mdanikhasan-me.github.io/BanglaBolo/bangla-punctuation-checker/): local, browser-based mechanical checks. Does not humanize or certify naturalness.
 - [20-case writing challenge](https://mdanikhasan-me.github.io/BanglaBolo/evaluation/challenge.json): public synthetic prompts and meaning-preservation criteria; not measured results.
+
+- [Agent Skills discovery index](https://mdanikhasan-me.github.io/BanglaBolo/.well-known/agent-skills/index.json): project-scoped v0.2.0 draft registry with a verified skill archive digest.

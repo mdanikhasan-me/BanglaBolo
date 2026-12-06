@@ -5,7 +5,7 @@ from urllib.parse import urljoin, urlsplit
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 import xml.etree.ElementTree as ET
-import json, hashlib, sys, time
+import json, hashlib, sys, time, zipfile
 
 ROOT = Path("website")
 BASE = "https://mdanikhasan-me.github.io/BanglaBolo/"
@@ -42,6 +42,29 @@ class Document(HTMLParser):
 checks=[]
 def check(ok,label):
     checks.append(bool(ok)); print(("PASS " if ok else "FAIL ")+label)
+def registry():
+    """Package the exact current skill; ZIP paths are flat relative to SKILL.md."""
+    directory=ROOT/".well-known/agent-skills"
+    directory.mkdir(parents=True,exist_ok=True)
+    archive=directory/"banglabolo.zip"
+    allowed=["SKILL.md","LICENSE","scripts/check_punctuation.py","references/natural-bangla.md","references/chat-expressions.md","references/region-usage.md"]
+    with zipfile.ZipFile(archive,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+        for rel in sorted(allowed):
+            info=zipfile.ZipInfo(rel,date_time=(2020,1,1,0,0,0))
+            info.compress_type=zipfile.ZIP_DEFLATED
+            info.external_attr=0o100644 << 16
+            z.writestr(info,Path(rel).read_bytes())
+    description=next(s.split(": ",1)[1] for s in Path("SKILL.md").read_text(encoding="utf-8").splitlines() if s.startswith("description: "))
+    digest="sha256:"+hashlib.sha256(archive.read_bytes()).hexdigest()
+    index={"$schema":"https://schemas.agentskills.io/discovery/0.2.0/schema.json","skills":[{"name":"banglabolo","type":"archive","description":description,"url":"banglabolo.zip","digest":digest}]}
+    (directory/"index.json").write_text(json.dumps(index,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    with zipfile.ZipFile(archive) as z:
+        check(sorted(z.namelist())==sorted(allowed),"registry archive contains only six allowlisted skill files")
+        check(all(z.read(p)==Path(p).read_bytes() for p in allowed),"registry archive exactly matches source files")
+    check(index["skills"][0]["digest"]=="sha256:"+hashlib.sha256(archive.read_bytes()).hexdigest(),"registry archive SHA-256 digest")
+    print("AGENT SKILL REGISTRY",digest,archive.stat().st_size,"bytes")
+    return digest
+
 def audit():
     titles=set(); descriptions=set(); digest={}; docs={}
     check(len(URLS)==len(set(URLS))==13,"13 distinct canonical URLs in sitemap")
@@ -79,9 +102,10 @@ def audit():
     challenge=json.loads((ROOT/"evaluation/challenge.json").read_text())
     check(len(challenge["cases"])==len({c["id"] for c in challenge["cases"]})==20,"20 unique writing challenge prompts")
     check(all(c["task"] and c["input"] and c["invariant"] for c in challenge["cases"]),"all challenge prompts have explicit criteria")
+    registry_digest=registry()
     print(f"DISCOVERY GATE: {sum(checks)}/{len(checks)} checks passed")
     if not all(checks):sys.exit(1)
-    (ROOT/"discovery-manifest.json").write_text(json.dumps({"pages":digest},indent=2)+"\n")
+    (ROOT/"discovery-manifest.json").write_text(json.dumps({"pages":digest,"skillRegistryDigest":registry_digest},indent=2)+"\n")
 
 def fetch(url,agent="BanglaBolo-Discovery-Audit"):
     with urlopen(Request(url,headers={"User-Agent":agent,"Cache-Control":"no-cache"}),timeout=15) as r:
@@ -107,6 +131,11 @@ def submit():
         assert doc.canonical==[u] and doc.h1==1, "Live HTML verification failed: "+u
         print("LIVE 200",u)
     assert fetch(BASE+KEY+".txt").decode().strip()==KEY
+    live_index=json.loads(fetch(BASE+".well-known/agent-skills/index.json?digest="+expected["skillRegistryDigest"][7:19]))
+    entry=live_index["skills"][0]
+    live_archive=fetch(urljoin(BASE+".well-known/agent-skills/index.json",entry["url"]))
+    assert entry["digest"]==expected["skillRegistryDigest"]=="sha256:"+hashlib.sha256(live_archive).hexdigest(), "Public registry archive digest mismatch"
+    print("LIVE REGISTRY verified",entry["digest"],len(live_archive),"bytes")
     if not changed:print("No changed canonical pages; skip IndexNow");return
     payload={"host":urlsplit(BASE).hostname,"key":KEY,"keyLocation":BASE+KEY+".txt","urlList":changed}
     req=Request("https://api.indexnow.org/indexnow",data=json.dumps(payload).encode(),headers={"Content-Type":"application/json; charset=utf-8"},method="POST")

@@ -32,5 +32,6 @@
   "tools": {
     "punctuationChecker": "https://mdanikhasan-me.github.io/BanglaBolo/bangla-punctuation-checker/"
   },
-  "evaluationChallenge": "https://mdanikhasan-me.github.io/BanglaBolo/evaluation/challenge.json"
+  "evaluationChallenge": "https://mdanikhasan-me.github.io/BanglaBolo/evaluation/challenge.json",
+  "agentSkillsDiscovery": "https://mdanikhasan-me.github.io/BanglaBolo/.well-known/agent-skills/index.json"
 }

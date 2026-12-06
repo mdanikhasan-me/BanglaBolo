@@ -51,3 +51,7 @@ Name: BanglaBolo. Category: writing/language. Description: Free MIT-licensed Ben
 ### Scorecard
 
 Baseline sampled search: ordinary web, Firecrawl and TinyFish 0/5 each; GitHub 2/3, highest observed #5. No query volume, index coverage, actual citations, adoption or link counts are inferred. Re-run the identical brand-free query set after material external change, record actual ranks and citation sources; do not replace it with Lighthouse. Use Search Console impressions/clicks/positions and independent AI prompt sessions as separate metrics. Review authentic sources on competing skills rather than inventing their weaknesses.
+
+### Direct agent discovery
+
+The project serves a v0.2.0 draft Agent Skills index at https://mdanikhasan-me.github.io/BanglaBolo/.well-known/agent-skills/index.json. The archive is built deterministically from the six runtime files only, with SKILL.md at the ZIP root and the corresponding SHA-256 digest. The deployment audit validates archive bytes against the actual source, and public verification downloads the artifact and compares its digest. The index is at a project subpath, not the hostname root: compatible clients can probe the project-relative path, but root-only crawlers will not automatically find it. See https://github.com/cloudflare/agent-skills-discovery-rfc and https://github.com/vercel-labs/skills/blob/main/docs/commands.md. No new GitHub release is created.
