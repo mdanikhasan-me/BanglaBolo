@@ -2,7 +2,8 @@
 
 ## First public release
 
-- Added writing instructions for contemporary Bangladeshi Bengali, including casual conversation, professional writing and technical vocabulary.
-- Included references on sentence structure, chat expressions and regional usage.
-- Added a punctuation checker and 24 unit tests.
-- Documented installation, examples and how to assess writing quality.
+- Writing instructions for everyday and formal Bangladeshi Bengali, including familiar software terms.
+- Reference examples for sentence structure, conversational expressions and regional usage.
+- Optional Python punctuation checker with 24 unit tests.
+- Installation instructions for Claude Code, Codex and other skill-capable agents.
+- Downloadable skill archive, with the checker and references included.

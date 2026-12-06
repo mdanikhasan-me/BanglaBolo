@@ -2,18 +2,18 @@
 
 # BanglaBolo
 
-**An agent skill for writing Bengali as it is used in Bangladesh.**
+**A Bangla humanizer and writing skill for AI agents.**
 
 [![Language: bn-BD](assets/badges/language.svg)](#language-and-register)
 [![Format: Agent Skill](assets/badges/skill.svg)](#installation)
 [![Checker: Python](assets/badges/checker.svg)](#punctuation-checker)
 [![Checker: 24 tests](assets/badges/tests.svg)](#testing)
 
-[Examples](#before-and-after) · [Installation](#installation) · [Usage](#usage) · [How it works](#how-it-works) · [Testing](#testing)
+[Examples](#before-and-after) · [Installation](#installation) · [Usage](#usage) · [Testing](#testing) · [Releases](https://github.com/mdanikhasan-me/BanglaBolo/releases)
 
-Bengali written by language models often sounds translated, even when the grammar is right. A chat message may follow English word order, while a simple notice ends up sounding bureaucratic. BanglaBolo gives your agent instructions and examples for writing in contemporary Bangladeshi Bengali.
+Bengali written by language models often sounds translated, even when the grammar is right. BanglaBolo helps Claude Code, Codex and other skill-capable agents write natural Bangla for readers in Bangladesh. It covers everyday conversation, formal Bengali, software terminology and Banglish.
 
-Use it to edit existing Bengali, translate into Bengali, write from scratch or turn Banglish into Bengali script. It runs through your existing agent and does not require a separate model or API.
+Use it to rewrite AI-generated Bengali, translate into Bangla or turn Banglish into Bengali script. It works with your existing model and needs no separate API.
 
 ## Before and after
 
@@ -65,7 +65,13 @@ BanglaBolo follows the [Agent Skills](https://agentskills.io/) format. Keep the 
 
 ### Claude Code and Codex
 
-Clone this repository with `git clone https://github.com/mdanikhasan-me/BanglaBolo.git banglabolo`, then place the directory in the appropriate personal skill directory. On Windows, `~` refers to your user profile directory.
+Download `banglabolo-skill.zip` from the [latest release](https://github.com/mdanikhasan-me/BanglaBolo/releases/latest) and extract it. Alternatively, clone the repository:
+
+```sh
+git clone https://github.com/mdanikhasan-me/BanglaBolo.git banglabolo
+```
+
+Place the `banglabolo` directory in the appropriate personal skill directory. On Windows, `~` refers to your user profile directory.
 
 | Agent | Personal skill directory |
 | --- | --- |
@@ -171,7 +177,7 @@ python -m unittest discover -s tests -v
 
 The test suite contains 24 unit tests for the checker. To evaluate writing quality, compare the same model with and without BanglaBolo under identical prompts and settings, then ask Bangladeshi readers to assess naturalness, register and meaning preservation without knowing which output used the skill.
 
-The README examples are illustrative. The checker test results do not measure the quality of generated Bengali, which also depends on the underlying model.
+The checker tests measure punctuation and Unicode handling. Bengali writing quality depends on the model and still needs independent native-reader evaluation. See the [test runs](https://github.com/mdanikhasan-me/BanglaBolo/actions/workflows/checker.yml).
 
 ## Repository structure
 
@@ -184,6 +190,10 @@ The README examples are illustrative. The checker test results do not measure th
 | [`scripts/check_punctuation.py`](scripts/check_punctuation.py) | Optional UTF-8 text checker |
 | [`tests/test_punctuation.py`](tests/test_punctuation.py) | Checker unit tests |
 | [`.github/workflows/checker.yml`](.github/workflows/checker.yml) | GitHub Actions test configuration |
+
+## Downloads and releases
+
+The [Releases page](https://github.com/mdanikhasan-me/BanglaBolo/releases) contains a ZIP of the installable skill, its references, the optional checker and the license. The source archives also include the documentation and tests.
 
 ## Contributing
 

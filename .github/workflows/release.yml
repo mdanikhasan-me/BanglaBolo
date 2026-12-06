@@ -1,0 +1,52 @@
+name: Publish skill release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: banglabolo-first-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run checker tests
+        run: python -m unittest discover -s tests -v
+      - name: Build skill archive
+        run: |
+          git archive --format=zip --prefix=banglabolo/ --output=banglabolo-skill.zip HEAD SKILL.md references scripts LICENSE
+          sha256sum banglabolo-skill.zip > banglabolo-skill.zip.sha256
+      - name: Publish first release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v1.0.0
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release already exists."
+            exit 0
+          fi
+          cat > release-notes.md <<'EOF'
+          BanglaBolo is a writing skill for natural Bangla as used in Bangladesh. It works with Claude Code, Codex and other agents that support skill instructions.
+
+          This first public release includes the writing instructions, examples for different audiences, regional language notes and an optional Python punctuation checker.
+
+          ### Install
+
+          Download `banglabolo-skill.zip`, extract the `banglabolo` directory and place it in your agent's skill directory. See the [README](https://github.com/mdanikhasan-me/BanglaBolo#installation) for paths and usage.
+
+          Python is only needed for the checker. The 24 unit tests cover punctuation and Unicode handling; they do not measure how natural the model's Bengali sounds.
+          EOF
+          gh release create "$TAG" banglabolo-skill.zip banglabolo-skill.zip.sha256 --target "$GITHUB_SHA" --title "BanglaBolo v1.0.0" --notes-file release-notes.md --latest

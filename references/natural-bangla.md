@@ -1,6 +1,6 @@
 # Natural Bangladeshi Bengali: structural examples
 
-These examples illustrate how wording changes with the audience. They are not automatic substitutions or benchmark results. The first two reflect maintainer feedback.
+Choose wording according to the reader and the situation. The first two examples reflect maintainer feedback. Use the comparisons as guidance, not as automatic replacements or measured model results.
 
 ## Everyday conversation
 
