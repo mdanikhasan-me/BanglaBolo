@@ -2,7 +2,7 @@
 from pathlib import Path
 import json
 import shutil
-import statistics
+import hashlib
 import subprocess
 
 root = Path("website")
@@ -36,6 +36,9 @@ ffmpeg("-i", film, "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "12", "-deadline",
 meta = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(film)]))
 video_info = next(s for s in meta["streams"] if s["codec_type"] == "video")
 width, height = video_info["width"], video_info["height"]
+# Content-addressed names prevent stale CDN byte ranges from mixing builds.
+film_name = "montage-" + hashlib.sha256(film.read_bytes()).hexdigest()[:12] + ".mp4"
+webm_name = "montage-" + hashlib.sha256(webm.read_bytes()).hexdigest()[:12] + ".webm"
 has_audio = any(s["codec_type"] == "audio" for s in meta["streams"])
 print(f"Published media: {width}x{height} at {video_info['avg_frame_rate']}; audio: {has_audio}")
 if original.is_file():
@@ -79,13 +82,13 @@ point = '<div class="demo" data-od-id="terminal">'
 if hero not in html or point not in html:
     raise RuntimeError("Hero or terminal missing")
 montage = """<figure class="montage" id="showcase"><div class="film-matte" id="film-matte"><div class="montage-screen">
-<video id="montage-video" controls controlslist="nodownload noremoteplayback" disablepictureinpicture playsinline muted preload="metadata" poster="assets/montage-poster.jpg" width="__FILM_WIDTH__" height="__FILM_HEIGHT__" data-has-audio="__FILM_AUDIO__" aria-label="BanglaBolo short film"><source src="assets/montage.mp4" type="video/mp4"><source src="assets/montage.webm" type="video/webm">Your browser does not support video playback.</video></div></div>
+<video id="montage-video" controls controlslist="nodownload noremoteplayback" disablepictureinpicture playsinline muted preload="auto" poster="assets/montage-poster.jpg" width="__FILM_WIDTH__" height="__FILM_HEIGHT__" data-has-audio="__FILM_AUDIO__" aria-label="BanglaBolo short film"><source src="assets/montage.mp4" type="video/mp4"><source src="assets/montage.webm" type="video/webm">Your browser does not support video playback.</video></div></div>
 <div class="film-toolbar" id="film-toolbar" hidden>
 <button type="button" id="film-play" aria-label="Play film"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="film-icon" d="M8 5v14l11-7z"/></svg><span>Play</span></button>
 <label class="sr-only" for="film-progress">Film position</label><input id="film-progress" type="range" min="0" max="1000" step="1" value="0" aria-label="Film position">
 <span id="film-time" class="film-time">0:00 / 0:19</span>
 <button type="button" id="film-audio" aria-label="Unmute film" hidden><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l5 6m0-6-5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sound off</span></button>
-<button type="button" id="film-light" aria-label="Turn ambient light off" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Ambient</span></button><button type="button" id="film-full" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Full screen</span></button>
+<button type="button" id="film-light" aria-label="Turn ambient light off" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Light</span></button><button type="button" id="film-full" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Full screen</span></button>
 </div><p class="film-status" id="film-status" role="status" hidden></p>
 <script type="application/json" id="film-colors">""" + json.dumps(frames, separators=(",", ":")) + """</script></figure></section>
 <section class="terminal-feature" id="examples" data-od-id="examples"><h2>Try the examples</h2>"""
@@ -94,5 +97,9 @@ html = html.replace(hero, hero.replace('class="hero"', 'class="hero has-montage"
 montage = montage.replace("__FILM_WIDTH__", str(width)).replace("__FILM_HEIGHT__", str(height)).replace("__FILM_AUDIO__", str(has_audio).lower())
 html = html.replace(point, montage + "\n" + point, 1)
 
+html = html.replace("assets/montage.mp4", "assets/" + film_name).replace("assets/montage.webm", "assets/" + webm_name)
+film.rename(public / film_name)
+webm.rename(public / webm_name)
+film = public / film_name
 page.write_text(html, encoding="utf-8")
 print(f"Film ready: {film.stat().st_size:,} bytes; {duration:.2f}s; {len(frames)} matte samples. Original MP4: {original.is_file()}.")

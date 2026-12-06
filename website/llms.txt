@@ -10,3 +10,9 @@
 - [Creator: MD Anik Hasan](https://mdanikhasan.com/)
 
 The maintainer reports a 95/100 natural-writing score. The methodology has not yet been published. The separate Python checker has 24 unit tests.
+
+## Writing guides
+- [How to humanize AI-generated Bangla](https://mdanikhasan-me.github.io/BanglaBolo/bangla-humanizer/): Examples of natural Bangladeshi Bengali rewrites, with advice on tone, meaning and when to leave a sentence alone.
+- [Convert Banglish to Bengali script](https://mdanikhasan-me.github.io/BanglaBolo/banglish-to-bangla/): How to turn Romanized Bengali into natural Bangla without translating familiar English technical terms unnecessarily.
+- [Bangla writing examples: before and after](https://mdanikhasan-me.github.io/BanglaBolo/bangla-writing-examples/): Nine Bengali editing examples covering everyday speech, customer support, notices, Banglish and software terminology.
+- [Install BanglaBolo in Claude Code and Codex](https://mdanikhasan-me.github.io/BanglaBolo/install-bangla-writing-skill/): Install the free Bengali writing skill using its SKILL.md archive. Includes usage prompts and optional checker information.

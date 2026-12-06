@@ -166,3 +166,20 @@
 @media(max-width:650px){.mast{height:64px}.hero.has-montage{padding-block:88px 30px;gap:24px}.hero.has-montage h1{font-size:clamp(42px,10vw,60px)}.hero .glyph-field{inset:64px 0 0}.terminal-feature{padding-block:42px}.terminal-feature .terminal-bar{height:42px}.terminal-feature .terminal-toolbar{min-height:55px}.terminal-feature .console{height:450px;padding-inline:15px;grid-template-rows:minmax(0,1fr) 86px}.terminal-feature .transcript-row,.terminal-feature .after{padding:15px 0 8px;gap:8px}.terminal-feature .after{border-left:0;border-top:1px solid #414246}.terminal-feature .before p,.terminal-feature .after p{font-size:17px;line-height:1.75}.terminal-feature .console-label{font-size:13px}.film-toolbar{gap:4px}}
 @media(max-width:359px){.terminal-feature .console{height:485px}}
 @media(prefers-reduced-motion:reduce){.ambient-red,.ambient-white,.ambient-warm{transition:none;will-change:auto}.glyph-field span{animation:none!important}}
+
+/* Deliberate red field; reflected light stays on the film side. */
+.ambient-veil{background:linear-gradient(90deg,#c70f32 0%,#c70f32 30%,#bd1030 35%,#830c24 43%,#2c0d17 54%,transparent 68%)}
+.hero .glyph-field span{color:#ffe5de;opacity:calc(var(--alpha,.08)*1.7)}
+.hero .glyph-field .outline{color:transparent;-webkit-text-stroke:1.3px #ffe5de}
+.hero .glyph-field span:nth-child(1){--x:8%!important;--y:5%!important}
+.hero .glyph-field span:nth-child(3){--x:5%!important;--y:78%!important}
+.hero .glyph-field span:nth-child(5){--x:83%!important;--y:3%!important}
+.hero .glyph-field span:nth-child(6){--x:82%!important;--y:82%!important}
+.hero .glyph-field span:nth-child(7){--x:94%!important;--y:50%!important}
+.ambient-white{background:radial-gradient(ellipse 55% 65% at 81% 40%,#a58f86 0%,#51424a 30%,transparent 82%)}
+.film-status{min-height:1.5em;font-size:13px;color:#fff3ec}
+.film-status[hidden]{display:block!important;visibility:hidden}
+.film-toolbar button:focus-visible,.terminal :focus-visible{outline:2px solid #ff6c83;outline-offset:3px}
+.guide-index{padding-block:60px;background:var(--paper);color:var(--ink);border-top:1px solid var(--line)}.guide-index h2{font-size:clamp(32px,3vw,50px)}.guide-index p{margin-top:12px;color:var(--muted)}.guide-index nav{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;margin-top:22px}.guide-index nav a{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:700}.guide-index nav a:hover{color:var(--red)}
+@media(max-width:1000px){.ambient-veil{background:linear-gradient(180deg,#c70f32 0%,#c70f32 23%,#850e29 42%,#310e1b 59%,transparent 76%)}}
+@media(max-width:650px){.guide-index nav{grid-template-columns:1fr}.hero .glyph-field span{opacity:calc(var(--alpha,.08)*1.25)}.hero .glyph-field span:nth-child(5),.hero .glyph-field span:nth-child(6){display:block}}
