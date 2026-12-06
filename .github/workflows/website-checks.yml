@@ -28,6 +28,8 @@ jobs:
           python3 .github/scripts/prepare-film.py
       - name: Verify discovery assets
         run: python3 .github/scripts/discovery.py audit
+      - name: Check browser punctuation parity
+        run: node website-tests/checker-parity.mjs
       - name: Check layouts and interactions
         run: node website-tests/smoke.mjs
       - name: Save browser screenshots

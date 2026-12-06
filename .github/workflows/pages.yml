@@ -2,7 +2,7 @@ name: Deploy BanglaBolo website
 on:
   push:
     branches: [main]
-    paths: ['website/**', 'assets/**', '.github/workflows/pages.yml', '.github/scripts/prepare-film.py', '.github/scripts/discovery.py', 'SKILL.md', 'references/**']
+    paths: ['website/**', 'assets/**', '.github/workflows/pages.yml', '.github/scripts/prepare-film.py', '.github/scripts/discovery.py', 'SKILL.md', 'references/**', 'scripts/check_punctuation.py', 'website-tests/checker-parity.mjs']
   workflow_dispatch:
 permissions:
   contents: read
@@ -36,6 +36,8 @@ jobs:
             sudo apt-get install -y -qq ffmpeg
           fi
           python3 .github/scripts/prepare-film.py
+      - name: Verify punctuation checker parity
+        run: node website-tests/checker-parity.mjs
       - name: Verify crawlable discovery assets
         run: python3 .github/scripts/discovery.py audit
       - name: Read previous published discovery manifest

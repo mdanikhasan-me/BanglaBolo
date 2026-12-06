@@ -226,3 +226,8 @@ The maintainer reports a natural-writing score of 95/100 for BanglaBolo. The eva
 
 The Python checker has 24 unit tests covering punctuation and Unicode. Those tests are separate from the natural-writing benchmark. See [GitHub Actions](https://github.com/mdanikhasan-me/BanglaBolo/actions/workflows/checker.yml) for the test runs.
 
+
+## Practical tools and evaluation
+
+- [Free Bangla punctuation checker](https://mdanikhasan-me.github.io/BanglaBolo/bangla-punctuation-checker/): local, browser-based mechanical checks. Does not humanize or certify naturalness.
+- [20-case writing challenge](https://mdanikhasan-me.github.io/BanglaBolo/evaluation/challenge.json): public synthetic prompts and meaning-preservation criteria; not measured results.

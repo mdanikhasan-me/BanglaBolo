@@ -30,3 +30,24 @@ Use the automated discovery gate for verifiable technical requirements and Light
 - https://docs.perplexity.ai/guides/bots
 - https://skills.sh/docs/cli
 - https://skills.sh/docs/faq
+
+## Marketing Skills 2.14.31 execution
+
+Applied uploaded package's ai-seo (citations versus recommendation rate, extractability, third-party presence), SEO audit (indexation first), content strategy (linkable original assets), free tools (solve one problem), site architecture (static internal links), schema (accurate machine-readable tool identity), analytics (measure separately), link building (relevant editorial placements), competitor profiling (observed claims only), and directory submissions (approval and no duplicate submissions). The website already had a Bengali guide and 12 sitemap URLs before this change. Added a privacy-preserving browser port of the actual mechanical checker, and a 20-case open writing challenge with explicit invariants. No writing quality result has been fabricated.
+
+### Distribution ledger
+
+- AgentSkill.sh: previously submitted and browser-confirmed; public listing https://agentskill.sh/@raw-githubusercontent-com/banglabolo ; category/tag accuracy needs review. No repeat submission.
+- AwesomeSkills.dev: earlier timed out, state unknown; verify before resubmitting.
+- OpenAgentSkill: submissions unavailable at prior attempt.
+- SkillKey: manual submission https://skillkey.org/submit ; existing repository has agent-skills topic. Prepare review request; obtain maintainer approval before third-party submission.
+- Skills.sh: genuine CLI installs determine listing/ranking; do not manufacture telemetry.
+- Google Search Console: owner verification and sitemap submission outstanding. No Search Console account access in this session.
+
+### Review packet (not submitted)
+
+Name: BanglaBolo. Category: writing/language. Description: Free MIT-licensed Bengali writing skill for Claude Code, Codex and compatible agents. It rewrites natural Bangladeshi Bengali, translates and converts Banglish with meaning preservation. No separate API. Optional local checker. Source: https://github.com/mdanikhasan-me/BanglaBolo. Installation: https://mdanikhasan-me.github.io/BanglaBolo/install-bangla-writing-skill/. Evidence: https://mdanikhasan-me.github.io/BanglaBolo/evaluation/. Browser utility: https://mdanikhasan-me.github.io/BanglaBolo/bangla-punctuation-checker/.
+
+### Scorecard
+
+Baseline sampled search: ordinary web, Firecrawl and TinyFish 0/5 each; GitHub 2/3, highest observed #5. No query volume, index coverage, actual citations, adoption or link counts are inferred. Re-run the identical brand-free query set after material external change, record actual ranks and citation sources; do not replace it with Lighthouse. Use Search Console impressions/clicks/positions and independent AI prompt sessions as separate metrics. Review authentic sources on competing skills rather than inventing their weaknesses.

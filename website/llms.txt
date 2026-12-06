@@ -29,3 +29,8 @@
 ## Evidence and limitations
 
 The maintainer reports 95/100 natural-writing quality; the model, sample size, rubric and raw results have not been published. The 24 checker unit tests measure mechanical punctuation and Unicode checks, not writing quality. BanglaBolo is not an AI-detector evasion service. The creator is [MD Anik Hasan](https://mdanikhasan.com/).
+
+## Practical tools and evaluation
+
+- [Free Bangla punctuation checker](https://mdanikhasan-me.github.io/BanglaBolo/bangla-punctuation-checker/): local, browser-based mechanical checks. Does not humanize or certify naturalness.
+- [20-case writing challenge](https://mdanikhasan-me.github.io/BanglaBolo/evaluation/challenge.json): public synthetic prompts and meaning-preservation criteria; not measured results.

@@ -210,6 +210,11 @@ If a line sounds awkward, share the original text, the output, the intended read
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for reporting issues and testing changes.
 
+## Free Bengali writing resources
+
+- [Browser punctuation checker](https://mdanikhasan-me.github.io/BanglaBolo/bangla-punctuation-checker/) — checks mechanical punctuation, Unicode and spacing locally without sending text to a server.
+- [20-case evaluation challenge](https://mdanikhasan-me.github.io/BanglaBolo/evaluation/challenge.json) — public writing prompts with meaning-preservation criteria, not independent scores.
+
 ## Documentation and examples
 
 - [AI দিয়ে লেখা বাংলা স্বাভাবিক করার উপায় (বাংলায় নির্দেশিকা)](https://mdanikhasan-me.github.io/BanglaBolo/bn/bangla-humanizer/)

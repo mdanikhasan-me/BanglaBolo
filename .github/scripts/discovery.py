@@ -44,7 +44,7 @@ def check(ok,label):
     checks.append(bool(ok)); print(("PASS " if ok else "FAIL ")+label)
 def audit():
     titles=set(); descriptions=set(); digest={}; docs={}
-    check(len(URLS)==len(set(URLS))==12,"12 distinct canonical URLs in sitemap")
+    check(len(URLS)==len(set(URLS))==13,"13 distinct canonical URLs in sitemap")
     for url in URLS:
         check(url.startswith(BASE),"project-scope URL: "+url)
         path=disk(url)
@@ -76,6 +76,9 @@ def audit():
     check("not independently" in (ROOT/"examples.json").read_text(),"examples not mislabeled as independent evidence")
     check((ROOT/(KEY+".txt")).read_text().strip()==KEY,"IndexNow ownership key")
     check("User-agent: *" in (ROOT/"robots.txt").read_text(),"project open-crawl preference")
+    challenge=json.loads((ROOT/"evaluation/challenge.json").read_text())
+    check(len(challenge["cases"])==len({c["id"] for c in challenge["cases"]})==20,"20 unique writing challenge prompts")
+    check(all(c["task"] and c["input"] and c["invariant"] for c in challenge["cases"]),"all challenge prompts have explicit criteria")
     print(f"DISCOVERY GATE: {sum(checks)}/{len(checks)} checks passed")
     if not all(checks):sys.exit(1)
     (ROOT/"discovery-manifest.json").write_text(json.dumps({"pages":digest},indent=2)+"\n")

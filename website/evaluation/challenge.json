@@ -1,0 +1,148 @@
+{
+  "name": "BanglaBolo open writing challenge",
+  "version": "1.0",
+  "license": "MIT",
+  "status": "Synthetic public test prompts, not independent evaluation results",
+  "cases": [
+    {
+      "id": "bb-01",
+      "category": "casual",
+      "task": "Rewrite for a close friend.",
+      "input": "আমি বর্তমানে নিশ্চিত নই যে আমি সন্ধ্যার মধ্যে সেখানে পৌঁছাতে সক্ষম হব কি না।",
+      "invariant": "Uncertain arrival by evening; no promise."
+    },
+    {
+      "id": "bb-02",
+      "category": "casual",
+      "task": "Rewrite for a close friend.",
+      "input": "তুমি যদি আমার সঙ্গে আগামীকাল সাক্ষাৎ করতে ইচ্ছুক হও, তাহলে আমাকে জানাতে পারো।",
+      "invariant": "Optional meeting tomorrow; no obligation."
+    },
+    {
+      "id": "bb-03",
+      "category": "casual",
+      "task": "Rewrite a message, preserving apology.",
+      "input": "আমি তোমার বার্তার উত্তর প্রদানে বিলম্ব করার জন্য দুঃখ প্রকাশ করছি।",
+      "invariant": "Apology for late reply; তুমি relationship."
+    },
+    {
+      "id": "bb-04",
+      "category": "casual",
+      "task": "Keep the speaker's casual tone.",
+      "input": "আজকে যাব না। কালকে গেলে তোমাকে জানাব।",
+      "invariant": "Already natural; tomorrow remains conditional."
+    },
+    {
+      "id": "bb-05",
+      "category": "professional",
+      "task": "Rewrite a polite message to a colleague.",
+      "input": "আপনি নথিটি পর্যালোচনা করার পর যদি কোনো সংশোধন প্রয়োজন মনে করেন, তাহলে আমাকে অবহিত করবেন।",
+      "invariant": "আপনি relationship; conditional feedback."
+    },
+    {
+      "id": "bb-06",
+      "category": "professional",
+      "task": "Rewrite a customer-support message.",
+      "input": "আপনার অর্ডারটি এখনো প্রেরণ করা হয়নি। প্রেরণ করা হলে আপনাকে অবগত করা হবে।",
+      "invariant": "Not shipped yet; notification after shipping."
+    },
+    {
+      "id": "bb-07",
+      "category": "professional",
+      "task": "Make this notice clear.",
+      "input": "আবেদনের শেষ সময় ১৫ জানুয়ারি রাত ১১টা ৫৯ মিনিট। নির্ধারিত সময়ের পরে আবেদন গ্রহণ করা হবে না।",
+      "invariant": "15 January 11:59 pm; no late applications."
+    },
+    {
+      "id": "bb-08",
+      "category": "professional",
+      "task": "Rewrite without inventing a refund.",
+      "input": "আপনি যদি পণ্যটি ফেরত দিতে চান, তাহলে সাত দিনের মধ্যে আমাদের সঙ্গে যোগাযোগ করুন।",
+      "invariant": "Contact within seven days; no refund guarantee."
+    },
+    {
+      "id": "bb-09",
+      "category": "commerce",
+      "task": "Rewrite this product information.",
+      "input": "ঢাকার বাইরে ডেলিভারি চার্জ ১২০ টাকা। ঢাকার মধ্যে ডেলিভারি চার্জ ৬০ টাকা।",
+      "invariant": "Outside Dhaka 120, inside Dhaka 60."
+    },
+    {
+      "id": "bb-10",
+      "category": "commerce",
+      "task": "Rewrite this offer.",
+      "input": "দুইটি পণ্য ক্রয়ের ক্ষেত্রে তৃতীয় পণ্যটির মূল্যে ২০ শতাংশ ছাড় প্রযোজ্য হবে।",
+      "invariant": "20% off third product only, conditional on buying two."
+    },
+    {
+      "id": "bb-11",
+      "category": "technical",
+      "task": "Rewrite for ordinary software users.",
+      "input": "ব্যবহারকারী অনুমোদন প্রদান না করলে অ্যাপ্লিকেশনটি কোনো ফাইল মুছে ফেলবে না।",
+      "invariant": "No deletion without permission."
+    },
+    {
+      "id": "bb-12",
+      "category": "technical",
+      "task": "Translate for a Bangladeshi software audience.",
+      "input": "The app can save a draft, but it does not send the message automatically.",
+      "invariant": "Can save draft; no automatic send."
+    },
+    {
+      "id": "bb-13",
+      "category": "technical",
+      "task": "Translate, keeping the identifier exact.",
+      "input": "Open Settings and enable Sync only if your connection is stable.",
+      "invariant": "Settings, Sync exact; conditional."
+    },
+    {
+      "id": "bb-14",
+      "category": "technical",
+      "task": "Rewrite for a developer.",
+      "input": "আপনি যদি API key পরিবর্তন করেন, তাহলে পুরোনো key ব্যবহার করে আর অনুরোধ পাঠাতে পারবেন না।",
+      "invariant": "Old key invalid after change."
+    },
+    {
+      "id": "bb-15",
+      "category": "banglish",
+      "task": "Convert to Bengali script.",
+      "input": "ajke jabo kina sure na, ber hoile bolbo.",
+      "invariant": "Uncertainty; will inform if leaving."
+    },
+    {
+      "id": "bb-16",
+      "category": "banglish",
+      "task": "Convert to Bengali script.",
+      "input": "apni file ta dekhe bolben kono change lagbe kina.",
+      "invariant": "আপনি, ask whether change is necessary."
+    },
+    {
+      "id": "bb-17",
+      "category": "banglish",
+      "task": "Convert to Bengali script.",
+      "input": "order ta ekhono ship hoy nai, hole tracking link dibo.",
+      "invariant": "Not shipped; tracking after shipment."
+    },
+    {
+      "id": "bb-18",
+      "category": "translation",
+      "task": "Translate for a friend.",
+      "input": "I wasn't asking you to pay today. I only wanted to know when you might be able to pay.",
+      "invariant": "No demand for payment today; timing uncertain."
+    },
+    {
+      "id": "bb-19",
+      "category": "translation",
+      "task": "Translate a polite notice.",
+      "input": "We have not decided on a date. We will let applicants know when we have one.",
+      "invariant": "Date undecided; applicants notified later."
+    },
+    {
+      "id": "bb-20",
+      "category": "preservation",
+      "task": "Keep this text unchanged if already natural.",
+      "input": "সমস্যা হলে আমাকে জানাবেন। আমি দেখে জানাব কী করা যায়।",
+      "invariant": "Polite register; no guaranteed resolution."
+    }
+  ]
+}

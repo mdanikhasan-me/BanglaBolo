@@ -28,5 +28,9 @@
   "localizedGuides": {
     "en": "https://mdanikhasan-me.github.io/BanglaBolo/bangla-humanizer/",
     "bn-BD": "https://mdanikhasan-me.github.io/BanglaBolo/bn/bangla-humanizer/"
-  }
+  },
+  "tools": {
+    "punctuationChecker": "https://mdanikhasan-me.github.io/BanglaBolo/bangla-punctuation-checker/"
+  },
+  "evaluationChallenge": "https://mdanikhasan-me.github.io/BanglaBolo/evaluation/challenge.json"
 }
