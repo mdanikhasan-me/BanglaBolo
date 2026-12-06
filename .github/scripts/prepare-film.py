@@ -44,14 +44,32 @@ if original.is_file():
     for key in ("codec_name", "width", "height", "avg_frame_rate"):
         assert video_info[key] == input_video[key], f"Source video changed: {key}"
 ffmpeg("-ss", min(17.8, duration - 0.1), "-i", film, "-frames:v", "1", "-q:v", "2", poster)
-# Sample edge colors offline. No live canvas, blur filter or video pixel readback in the browser.
-raw = subprocess.check_output(["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", str(film), "-vf", "fps=4,scale=8:4:flags=area", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"])
+# Offline ambient envelope: sample full-frame illumination, not just the edges.
+# A weighted temporal window prevents white flashes and abrupt dark cuts from
+# repeatedly extinguishing the surrounding light. No browser pixel readback.
+raw = subprocess.check_output(["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", str(film), "-vf", "fps=4,scale=16:9:flags=area", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"])
+samples = []
+stride = 16 * 9 * 3
+for offset in range(0, len(raw) - stride + 1, stride):
+    pixels = [raw[j:j+3] for j in range(offset, offset+stride, 3)]
+    luma = [(.2126*r + .7152*g + .0722*b)/255 for r,g,b in pixels]
+    bright = sum(v**1.5 for v in luma)/len(luma)
+    red = sum(max(0, r - max(g,b))/255 for r,g,b in pixels)/len(pixels)
+    warmth = sum(max(0,r-b)/255 for r,g,b in pixels)/len(pixels)
+    samples.append([bright,red,warmth])
 frames = []
-def rgb(pixels):
-    return "#" + "".join(f"{int(statistics.median(p[c] for p in pixels)):02x}" for c in range(3))
-for i in range(0, len(raw) - 95, 96):
-    p = [raw[j:j+3] for j in range(i, i+96, 3)]
-    frames.append([rgb([p[y*8] for y in range(4)]), rgb([p[y*8+7] for y in range(4)]), rgb([p[x] for x in range(8)] + [p[24+x] for x in range(8)])])
+weights = [1, 2, 3, 4, 5, 4, 3, 2, 1]
+for i in range(len(samples)):
+    envelope = [sum(w*samples[max(0,min(len(samples)-1,i+j-4))][c] for j,w in enumerate(weights))/sum(weights) for c in range(3)]
+    light, red, warm = envelope
+    # Keep a persistent warm red bed during darker frames; ivory light is
+    # intentionally bounded so the headline remains legible.
+    target = [min(.60,.24+red*1.20+light*.07),min(.62,.10+light*.68),min(.34,.10+warm*.75)]
+    if frames:
+        target = [max(prev-.065,min(prev+.065,value)) for prev,value in zip(frames[-1],target)]
+    frames.append([round(v,4) for v in target])
+assert all(.09 <= v <= .65 for frame in frames for v in frame)
+assert all(abs(a-b)<=.066 for x,y in zip(frames,frames[1:]) for a,b in zip(x,y))
 if not frames or not poster.is_file():
     raise RuntimeError("Montage assets missing")
 page = root / "index.html"
@@ -71,7 +89,7 @@ montage = """<figure class="montage" id="showcase"><div class="film-matte" id="f
 </div><p class="film-status" id="film-status" role="status" hidden></p>
 <script type="application/json" id="film-colors">""" + json.dumps(frames, separators=(",", ":")) + """</script></figure></section>
 <section class="terminal-feature" id="examples" data-od-id="examples"><h2>Try the examples</h2>"""
-html = html.replace(hero, hero.replace('class="hero"', 'class="hero has-montage"') + '<div class="ambient-field" aria-hidden="true"><div class="ambient-plane is-active"></div><div class="ambient-plane"></div><div class="ambient-veil"></div></div>', 1)
+html = html.replace(hero, hero.replace('class="hero"', 'class="hero has-montage"') + '<div class="ambient-field" aria-hidden="true"><div class="ambient-bed"></div><div class="ambient-red"></div><div class="ambient-white"></div><div class="ambient-warm"></div><div class="ambient-veil"></div></div>', 1)
 html = html.replace('<div class="hero-heading">', '<div class="hero-heading"><div class="glyph-field" aria-hidden="true"><span lang="bn-BD">কথা</span><span lang="bn-BD">ভাষা</span><span lang="bn-BD">ভঙ্গি</span></div>', 1)
 montage = montage.replace("__FILM_WIDTH__", str(width)).replace("__FILM_HEIGHT__", str(height)).replace("__FILM_AUDIO__", str(has_audio).lower())
 html = html.replace(point, montage + "\n" + point, 1)

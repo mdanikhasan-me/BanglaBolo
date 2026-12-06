@@ -26,3 +26,8 @@ Applied Impeccable polish/animate, Open Design anti-slop rules, Unslop (Damir So
 ## Source fidelity and typography
 
 The three Bengali words কথা, ভাষা, ভঙ্গি form a deliberate left-column typographic study rather than floating around the video. They sit in the hero flow below navigation and above the headline. No edge masking, blur or opacity is applied to the film. The ambient layers remain separate. The build looks for assets/banglabolo-noir.mp4 (original preferred) or assets/banglabolo-film.mp4 and remuxes its video/audio streams without re-encoding. The actual input dimensions and frame rate are validated and printed. A compatible WebM fallback remains available. Sound is user-enabled only when the source has audio. The existing GIF fallback cannot reproduce missing master details.
+
+
+## Stable ambient illumination
+
+The earlier alternation of two fading gradients could visibly dim between scenes. The new effect maintains a permanent red light bed and three fixed color fields. Their opacity follows a full-frame, offline-sampled luminance and chroma envelope with a nine-sample temporal filter and a capped change rate. The only animated property is layer opacity; the video receives no mask or filter. The backdrop remains behind a readability veil. This deliberately smooths very brief white flashes rather than matching their brightness exactly.
