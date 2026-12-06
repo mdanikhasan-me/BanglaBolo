@@ -25,9 +25,9 @@
 .hero.has-montage .secondary:hover{background:var(--film-controls)}
 .hero.has-montage :focus-visible{outline-color:var(--film-red)}
 .montage{min-width:0;margin:0;position:relative;isolation:isolate}
-.film-matte{position:relative;padding:clamp(8px,1vw,20px);background:var(--film-matte,#12090c);transition:background-color .22s linear;isolation:isolate}
-.film-matte::before,.film-matte::after{content:"";position:absolute;inset:-20px -24px;z-index:-1;pointer-events:none;opacity:.42;transition:background-color .22s linear;mask-image:radial-gradient(ellipse at center,#000 32%,transparent 72%)}
-.film-matte::before{background:var(--film-left,#2c101a)}.film-matte::after{background:var(--film-right,#1a0b12);mask-image:radial-gradient(ellipse at right,#000 25%,transparent 72%)}
+.film-matte{position:relative;padding:clamp(8px,1vw,20px);background:transparent;isolation:isolate}
+.film-matte::before,.film-matte::after{content:"";position:absolute;inset:-24px -32px;z-index:-1;pointer-events:none;opacity:.72;transition:background-color .22s linear;mask-image:radial-gradient(ellipse at center,#000 47%,transparent 76%)}
+.film-matte::before{background:var(--film-matte,#12090c)}.film-matte::after{background:linear-gradient(90deg,var(--film-left,#2c101a),var(--film-right,#1a0b12));opacity:.32;mask-image:radial-gradient(ellipse at center,#000 35%,transparent 72%)}
 .montage-screen{position:relative;aspect-ratio:16/9;min-width:0;background:var(--noir);overflow:clip}
 .montage-screen video{display:block;width:100%;height:100%;object-fit:contain;background:var(--noir)}
 .film-toolbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:12px;min-height:52px;padding:6px 0 0;color:var(--noir-muted)}
