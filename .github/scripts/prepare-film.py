@@ -1,6 +1,8 @@
-"""Stage the shared repository assets for GitHub Pages."""
+"""Build a browser-friendly film from the shared repository montage."""
 from pathlib import Path
+import json
 import shutil
+import statistics
 import subprocess
 
 root = Path("website")
@@ -9,31 +11,55 @@ public = root / "assets"
 public.mkdir(exist_ok=True)
 shutil.copyfile(assets / "logo.svg", public / "logo.svg")
 gif = assets / "banglabolo.gif"
+original = assets / "banglabolo-film.mp4"
 if not gif.is_file():
-    print("Shared logo ready; montage not present in the repository.")
+    print("Shared logo ready; no montage found.")
     raise SystemExit(0)
-
 if gif.stat().st_size < 10000 or gif.read_bytes()[:6] not in (b"GIF87a", b"GIF89a"):
-    raise RuntimeError("Expected the full GIF montage, not a placeholder.")
+    raise RuntimeError("Invalid montage")
 shutil.copyfile(gif, public / gif.name)
+source = original if original.is_file() else gif
+film = public / "montage.mp4"
 poster = public / "montage-poster.jpg"
-subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", "3", "-i", str(gif), "-frames:v", "1", "-q:v", "3", str(poster)], check=True)
-if not poster.is_file():
-    raise RuntimeError("Montage poster missing")
-
+def ffmpeg(*args):
+    return subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *map(str, args)], check=True)
+duration = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(source)]))
+if original.is_file():
+    shutil.copyfile(original, film)
+else:
+    # Motion compensation improves temporal cadence, but cannot restore the original frames or soundtrack.
+    ffmpeg("-ignore_loop", "1", "-i", source, "-t", f"{duration:.3f}", "-vf",
+           "fps=15,tpad=stop_mode=clone:stop_duration=0.2,minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=fdiff:scd_threshold=8",
+           "-an", "-c:v", "libx264", "-preset", "fast", "-crf", "17", "-pix_fmt", "yuv420p", "-movflags", "+faststart", film)
+ffmpeg("-ss", min(17.8, duration - 0.1), "-i", film, "-frames:v", "1", "-q:v", "2", poster)
+# Sample edge colors offline. No live canvas, blur filter or video pixel readback in the browser.
+raw = subprocess.check_output(["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", str(film), "-vf", "fps=4,scale=8:4:flags=area", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"])
+frames = []
+def rgb(pixels):
+    return "#" + "".join(f"{int(statistics.median(p[c] for p in pixels)):02x}" for c in range(3))
+for i in range(0, len(raw) - 95, 96):
+    p = [raw[j:j+3] for j in range(i, i+96, 3)]
+    frames.append([rgb([p[y*8] for y in range(4)]), rgb([p[y*8+7] for y in range(4)]), rgb([p[x] for x in range(8)] + [p[24+x] for x in range(8)])])
+if not frames or not poster.is_file():
+    raise RuntimeError("Montage assets missing")
 page = root / "index.html"
 html = page.read_text(encoding="utf-8")
 hero = '<section class="hero" data-od-id="hero" data-enter>'
 point = '<div class="demo" data-od-id="terminal">'
 if hero not in html or point not in html:
     raise RuntimeError("Hero or terminal missing")
-montage = """<figure class="montage" id="showcase"><div class="montage-screen">
-<img id="montage-image" src="assets/montage-poster.jpg" data-poster="assets/montage-poster.jpg" data-animation="assets/banglabolo.gif" width="768" height="432" alt="BanglaBolo montage: Keep the meaning. Fix the voice." fetchpriority="high">
-<button type="button" id="montage-toggle" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l14 8L7 20z"/></svg><span>Play animation</span></button>
-<noscript><a href="assets/banglabolo.gif">Open the animation</a></noscript></div>
-<figcaption>A short film about BanglaBolo. The score graphics illustrate the concept; they are not measured results.</figcaption></figure></section>
+montage = """<figure class="montage" id="showcase"><div class="film-matte" id="film-matte"><div class="montage-screen">
+<video id="montage-video" controls playsinline muted preload="metadata" poster="assets/montage-poster.jpg" width="768" height="432" aria-label="BanglaBolo short film"><source src="assets/montage.mp4" type="video/mp4"><a href="assets/banglabolo.gif">Open the animation</a></video></div></div>
+<div class="film-toolbar" id="film-toolbar" hidden>
+<button type="button" id="film-play" aria-label="Play film"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="film-icon" d="M8 5v14l11-7z"/></svg><span>Play</span></button>
+<label class="sr-only" for="film-progress">Film position</label><input id="film-progress" type="range" min="0" max="1000" step="1" value="0" aria-label="Film position">
+<span id="film-time" class="film-time">0:00 / 0:19</span>
+<button type="button" id="film-full" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Full screen</span></button>
+</div><p class="film-status" id="film-status" role="status" hidden></p>
+<script type="application/json" id="film-colors">""" + json.dumps(frames, separators=(",", ":")) + """</script></figure></section>
 <section class="terminal-feature" id="examples" data-od-id="examples"><h2>Try the examples</h2>"""
 html = html.replace(hero, hero.replace('class="hero"', 'class="hero has-montage"'), 1)
 html = html.replace(point, montage + "\n" + point, 1)
+html = html.replace('Reported by the maintainer. The model, scoring rubric and sample count are not public.', 'The maintainer reports this score. The film illustrates the concept; it is not benchmark evidence. The model, scoring rubric and sample count are not public.')
 page.write_text(html, encoding="utf-8")
-print("Shared GIF and poster staged; montage is now the hero.")
+print(f"Film ready: {film.stat().st_size:,} bytes; {duration:.2f}s; {len(frames)} matte samples. Original MP4: {original.is_file()}.")
