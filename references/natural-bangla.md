@@ -8,7 +8,7 @@ Context: Informal message to someone familiar.
 
 Before: আমি তোমাকে কাজটি আজ শেষ করতে বলিনি। আমি শুধু জানতে চাইছি কাজটি কখন শেষ হতে পারে।
 
-With BanglaBolo: আজকে কাজটা শেষ করতে বলি নাই। শুধু জানতে চাইছি যে কখন শেষ হতে পারে?
+With BanglaBolo: আজকে কাজটা শেষ করতে বলিনি। শুধু জানতে চাইছি, কখন শেষ হতে পারে?
 
 The speaker is asking when the work might finish, not imposing a deadline.
 

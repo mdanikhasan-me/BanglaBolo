@@ -1,7 +1,7 @@
 {
   "name": "banglabolo",
   "displayName": "BanglaBolo",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Free, MIT-licensed Bangla humanizer and writing skill for Claude Code, Codex and other AI agents. Edit, translate and humanize Bangladeshi Bengali, including Banglish.",
   "license": "MIT",
   "website": "https://mdanikhasan-me.github.io/BanglaBolo/",

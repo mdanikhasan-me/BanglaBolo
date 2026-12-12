@@ -110,7 +110,7 @@ film = public / film_name
 html = html.replace("</head>", '<link rel="preload" as="image" href="assets/montage-poster.jpg" fetchpriority="high"></head>', 1)
 page.write_text(html, encoding="utf-8")
 # Exact published skill and references stay synchronized with their source.
-for rel in ("SKILL.md", "references/natural-bangla.md", "references/chat-expressions.md", "references/region-usage.md"):
+for rel in ("SKILL.md", "references/natural-bangla.md", "references/chat-expressions.md", "references/region-usage.md","references/contextual-decisions.md"):
     dest = root / rel
     dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(rel, dest)

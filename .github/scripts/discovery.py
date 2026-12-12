@@ -47,7 +47,7 @@ def registry():
     directory=ROOT/".well-known/agent-skills"
     directory.mkdir(parents=True,exist_ok=True)
     archive=directory/"banglabolo.zip"
-    allowed=["SKILL.md","LICENSE","scripts/check_punctuation.py","references/natural-bangla.md","references/chat-expressions.md","references/region-usage.md"]
+    allowed=["SKILL.md","LICENSE","scripts/check_punctuation.py","references/natural-bangla.md","references/chat-expressions.md","references/region-usage.md","references/contextual-decisions.md"]
     with zipfile.ZipFile(archive,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
         for rel in sorted(allowed):
             info=zipfile.ZipInfo(rel,date_time=(2020,1,1,0,0,0))
@@ -59,7 +59,7 @@ def registry():
     index={"$schema":"https://schemas.agentskills.io/discovery/0.2.0/schema.json","skills":[{"name":"banglabolo","type":"archive","description":description,"url":"banglabolo.zip","digest":digest}]}
     (directory/"index.json").write_text(json.dumps(index,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     with zipfile.ZipFile(archive) as z:
-        check(sorted(z.namelist())==sorted(allowed),"registry archive contains only six allowlisted skill files")
+        check(sorted(z.namelist())==sorted(allowed),"registry archive contains only seven allowlisted skill files")
         check(all(z.read(p)==Path(p).read_bytes() for p in allowed),"registry archive exactly matches source files")
     check(index["skills"][0]["digest"]=="sha256:"+hashlib.sha256(archive.read_bytes()).hexdigest(),"registry archive SHA-256 digest")
     print("AGENT SKILL REGISTRY",digest,archive.stat().st_size,"bytes")
@@ -91,7 +91,7 @@ def audit():
             target=urljoin(current,href).split("#",1)[0].split("?",1)[0]
             if target in docs and target not in reached:reached.add(target);pending.append(target)
     check(reached==set(URLS),"all canonical pages reachable by static HTML links")
-    for rel in ("SKILL.md","references/natural-bangla.md","references/chat-expressions.md","references/region-usage.md"):
+    for rel in ("SKILL.md","references/natural-bangla.md","references/chat-expressions.md","references/region-usage.md","references/contextual-decisions.md"):
         check((ROOT/rel).read_bytes()==Path(rel).read_bytes(),"exact source mirror: "+rel)
     for name in ("skill.json","examples.json"):
         check(bool(json.loads((ROOT/name).read_text())),"valid "+name)
