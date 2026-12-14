@@ -26,7 +26,7 @@
 
 ## Evidence and limitations
 
-The maintainer reports 95/100 natural-writing quality; the model, sample size, rubric and raw results have not been published. The 24 checker unit tests measure mechanical punctuation and Unicode checks, not writing quality. BanglaBolo is not an AI-detector evasion service. The creator is [MD Anik Hasan](https://www.mdanikhasan.com/).
+The maintainer reports 95/100 natural-writing quality; the model, sample size, rubric and raw results have not been published. The 24 checker unit tests measure mechanical punctuation and Unicode checks, not writing quality. BanglaBolo is not an AI-detector evasion service. The creator is [MD Anik Hasan](https://mdanikhasan.com/).
 
 ## Complete skill
 

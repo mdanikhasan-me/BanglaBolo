@@ -206,7 +206,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for reporting issues and testing changes.
 
 ## Creator
 
-BanglaBolo is maintained by [MD Anik Hasan](https://www.mdanikhasan.com/).
+BanglaBolo is maintained by [MD Anik Hasan](https://mdanikhasan.com/).
 
 ## License
 
