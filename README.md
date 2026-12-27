@@ -15,7 +15,7 @@
 
 BanglaBolo helps AI agents write Bangla as people use it in Bangladesh. It is a set of writing instructions for your existing model. Use it to rewrite a message, translate a document or convert Banglish into Bengali script. It needs no separate API.
 
-Version 1.0.1 pays closer attention to the reader, the subject and how one thought leads to the next. It also keeps formal writing clear without losing the respect or precision the situation calls for.
+Version 1.0.2 restores the recovered Beta 4 writing core. It gives more precise attention to social relationships, domain vocabulary, connected ideas and meaning preservation.
 
 ## Installation
 

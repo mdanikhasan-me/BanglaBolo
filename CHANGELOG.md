@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.0.2
+
+- Restore the recovered Beta 4 writing core from the original Git blob recorded in the December 8 comparison data.
+- Improve relationship handling, meaning preservation, domain vocabulary and connected composition.
+- Keep the optional references and punctuation checker available in the published skill package.
+- Add the recovered composition guide and update release metadata.
+
+The mechanical checks do not measure naturalness. Independent native reader evaluation remains open.
+
 ## v1.0.1
 
 - Choose vocabulary for the reader and the subject before drafting.

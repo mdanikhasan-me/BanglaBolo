@@ -44,21 +44,21 @@ jobs:
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: v1.0.1
+          TAG: v1.0.2
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "Release already exists."
             exit 0
           fi
           cat > release-notes.md <<'EOF'
-          This release revises how BanglaBolo chooses words and connects ideas in everyday, technical and formal Bangla.
+          This release restores the recovered Beta 4 writing core.
 
-          The new contextual writing guide covers vocabulary, sentence flow and respectful address. The README includes a formal writing example and simpler explanations.
+          The skill gives more precise attention to the speaker, recipient, relationship, domain vocabulary and the flow of connected ideas. It preserves facts, conditions, uncertainty and the intended speech act. The existing references and optional punctuation checker remain available.
 
           ### Install or update
 
           Download `banglabolo-skill.zip` and extract the `banglabolo` directory. Replace your existing skill directory with the new one. See the [installation guide](https://github.com/mdanikhasan-me/BanglaBolo#installation) for Claude Code, Codex and other agents.
 
-          The optional punctuation checker is unchanged. Its tests do not measure writing quality. The maintainer approved the new writing style after reviewing examples; independent comparison remains open.
+          The checker verifies selected punctuation and Unicode rules. It does not measure writing quality. Independent native reader evaluation remains open.
           EOF
-          gh release create "$TAG" banglabolo-skill.zip banglabolo-skill.zip.sha256 --target "$GITHUB_SHA" --title "BanglaBolo v1.0.1" --notes-file release-notes.md --latest
+          gh release create "$TAG" banglabolo-skill.zip banglabolo-skill.zip.sha256 --target "$GITHUB_SHA" --title "BanglaBolo v1.0.2" --notes-file release-notes.md --latest
