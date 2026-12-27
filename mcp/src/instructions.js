@@ -32,7 +32,7 @@ export function prepareBanglaTask({ task, text, audience, relationship, tone, co
     context && `Context: ${context}`
   ].filter(Boolean).join("\n");
   return [
-    "BANG LABOLO TASK PACK",
+    "BANGLABOLO TASK PACK",
     "The connected AI model must perform the writing task. This server does not call an LLM or generate the final text.",
     "",
     "TASK",
