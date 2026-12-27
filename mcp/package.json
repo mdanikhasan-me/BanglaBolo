@@ -1,6 +1,6 @@
 {
   "name": "@banglabolo/mcp-server",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "type": "module",
   "description": "Remote MCP server for BanglaBolo writing guidance",
