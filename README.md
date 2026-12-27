@@ -106,6 +106,14 @@ Familiar software terms make the feature easier to recognize. The permission req
 
 These examples illustrate the intended style. They are not independent benchmark results.
 
+## Remote MCP integration
+
+BanglaBolo also includes a remote [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server for compatible AI clients. It exposes task-specific tools for humanization, translation, rewriting, Banglish conversion, quality review and tone adaptation.
+
+The server is in [`mcp/`](mcp/README.md) and targets Cloudflare Workers' free tier. It does not call a paid language model API: it supplies BanglaBolo's writing instructions to the connected AI model, which performs the actual language task. The server does not persist submitted text.
+
+See the [MCP setup and deployment guide](mcp/README.md). A Cloudflare account is required to publish the remote endpoint. The GitHub deployment workflow also requires Cloudflare API credentials stored as repository Actions secrets.
+
 ## How it works
 
 The skill first works out what the speaker means and who will read the text. It then chooses vocabulary for that particular subject. A software developer might naturally use a familiar English technical term, while a family conversation may need no English at all.
