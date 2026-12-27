@@ -33,7 +33,12 @@ function createServer() {
   for (const [name, description, task] of tasks) {
     server.registerTool(name, {
       description,
-      inputSchema: taskInput
+      inputSchema: taskInput,
+      annotations: {
+        readOnlyHint: true,
+        openWorldHint: false,
+        destructiveHint: false
+      }
     }, async (input) => {
       try {
         return textResult(prepareBanglaTask({ ...input, task }));
@@ -48,7 +53,12 @@ function createServer() {
 
   server.registerTool("banglabolo_capabilities", {
     description: "List BanglaBolo MCP capabilities and explain the boundary between writing guidance and model generation.",
-    inputSchema: {}
+    inputSchema: {},
+    annotations: {
+      readOnlyHint: true,
+      openWorldHint: false,
+      destructiveHint: false
+    }
   }, async () => textResult([
     "BanglaBolo provides six task-specific tools: " + listTaskNames().join(", ") + ".",
     "The MCP server provides writing instructions and context. The connected AI model generates or reviews the Bangla text.",
