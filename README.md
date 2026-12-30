@@ -214,7 +214,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for reporting issues and testing changes.
 
 ## Creator
 
-BanglaBolo is maintained by [MD Anik Hasan](https://mdanikhasan.com/).
+I’m [MD Anik Hasan](https://mdanikhasan.com/about/). I built and maintain BanglaBolo. I also made the intro film and wrote about the [motion design for BanglaBolo and Salty Steak](https://mdanikhasan.com/services/branding/).
 
 ## License
 
