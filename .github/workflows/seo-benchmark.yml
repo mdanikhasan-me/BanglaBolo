@@ -28,7 +28,7 @@ jobs:
           mkdir -p seo-review
           python3 -m http.server 8765 --directory website >/tmp/seo-http.log 2>&1 &
           for i in $(seq 1 10); do curl -fsS http://localhost:8765/ >/dev/null && break; sleep 1; done
-          for page in home skill-documentation bangla-humanizer; do
+          for page in home bn skill-documentation bangla-humanizer bangla-ai-prompts; do
             suffix="$page/"
             if [ "$page" = home ]; then suffix=""; fi
             npx lighthouse "http://localhost:8765/$suffix" --chrome-flags="--headless --no-sandbox" --only-categories=seo,accessibility,performance --output=json --output-path="seo-review/$page.json" --quiet

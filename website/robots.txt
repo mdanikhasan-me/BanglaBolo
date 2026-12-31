@@ -1,5 +1,32 @@
-# This copy documents the project's open-crawl preference. Actual robots.txt enforcement is at the hostname root.
+# This copy documents the project's open-crawl preference. Root host rules also live at https://mdanikhasan-me.github.io/robots.txt.
 User-agent: *
 Allow: /
 
-Sitemap: https://mdanikhasan-me.github.io/BanglaBolo/sitemap.xml
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://mdanikhasan-me.github.io/bangla-humanizer/sitemap.xml

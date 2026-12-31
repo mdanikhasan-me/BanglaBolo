@@ -1,220 +1,271 @@
-<p align="center"><img src="assets/logo.svg" alt="BanglaBolo" width="68" height="68"></p>
+<p align="center"><img src="assets/logo.svg" alt="Bangla Humanizer logo" width="68" height="68"></p>
 
-<p align="center"><a href="https://mdanikhasan-me.github.io/BanglaBolo/#showcase"><img src="assets/banglabolo.gif" alt="BanglaBolo animated introduction" width="900"></a></p>
+<p align="center"><a href="https://mdanikhasan-me.github.io/bangla-humanizer/#showcase"><img src="assets/banglabolo.gif" alt="Bangla Humanizer animated introduction" width="900"></a></p>
 
-# BanglaBolo
+# Bangla Humanizer
 
-**A Bangla humanizer and writing skill for AI agents.**
+**Free open-source Bangla AI humanizer skill for Claude Code, Codex, Cursor, Copilot, Gemini CLI, Antigravity, and MCP.**
 
-[![Language: bn-BD](assets/badges/language.svg)](#language-and-register)
-[![Format: Agent Skill](assets/badges/skill.svg)](#installation)
-[![Checker: Python](assets/badges/checker.svg)](#punctuation-checker)
-[![Checker: 24 tests](assets/badges/tests.svg)](#testing)
+[![Language: bn-BD](assets/badges/language.svg)](#how-it-works)
+[![Format: Agent Skill](assets/badges/skill.svg)](#quick-install)
+[![Checker: Python](assets/badges/checker.svg)](#punctuation-and-unicode-checker)
+[![Checker: 24 tests](assets/badges/tests.svg)](#testing-and-evaluation)
 
-[Download skill](https://github.com/mdanikhasan-me/BanglaBolo/releases/latest/download/banglabolo-skill.zip) · [Installation](#installation) · [Examples](#before-and-after) · [Usage](#usage) · [Website](https://mdanikhasan-me.github.io/BanglaBolo/) · [Releases](https://github.com/mdanikhasan-me/BanglaBolo/releases)
+[Download skill ZIP](https://github.com/mdanikhasan-me/bangla-humanizer/releases/latest/download/bangla-humanizer-skill.zip) · [Quick install](#quick-install) · [Before and after](#before-and-after) · [MCP server](#remote-mcp-server) · [Website](https://mdanikhasan-me.github.io/bangla-humanizer/) · [বাংলায় পড়ুন](https://mdanikhasan-me.github.io/bangla-humanizer/bn/)
 
-BanglaBolo helps AI agents write Bangla as people use it in Bangladesh. It is a set of writing instructions for your existing model. Use it to rewrite a message, translate a document or convert Banglish into Bengali script. It needs no separate API.
+Bangla Humanizer *(formerly BanglaBolo)* helps AI agents write Bengali the way people in Bangladesh actually speak and write. It is a free MIT-licensed `SKILL.md` package that runs on your existing AI model with no separate API key.
 
-Version 1.0.2 restores the recovered Beta 4 writing core. It gives more precise attention to social relationships, domain vocabulary, connected ideas and meaning preservation.
+Use it to humanize AI-generated Bangla from ChatGPT, Claude, or Gemini, rewrite stiff English-to-Bangla translations, convert Banglish into Bengali script, or adjust casual, professional, and formal registers (`আপনি`, `তুমি`, `তুই`).
 
-## Installation
+## Why AI-written Bangla sounds robotic
 
-BanglaBolo follows the [Agent Skills](https://agentskills.io/) format. Keep the skill file, reference files and checker together in one directory named `banglabolo`.
+Most AI models produce grammatically valid Bengali that still feels translated from English:
 
-### Claude Code and Codex
+- Literal calques and heavy abstract nouns (`আবেদন গ্রহণ প্রক্রিয়া সম্পন্ন করা`, `অবগত করা`) instead of plain Bangladeshi verbs (`আবেদন নেওয়া`, `জানানো`).
+- Unnatural register slips that mix `সাধু` and `চলিত` forms or switch between `আপনি` and `তুমি`.
+- Indian Bengali word choices where a Bangladeshi reader expects familiar `bn-BD` vocabulary.
+- Bookish translations of everyday software words (`খসড়া সংরক্ষণ`) instead of what Bangladeshi users say (`ড্রাফট সেভ`).
+- Mechanical transitions and repetitive sentence structures.
 
-1. [Download `banglabolo-skill.zip`](https://github.com/mdanikhasan-me/BanglaBolo/releases/latest/download/banglabolo-skill.zip).
+Bangla Humanizer fixes these problems at the clause and paragraph level while keeping every fact, number, date, and intent intact. If a sentence already sounds natural, it leaves it alone.
+
+## Quick install
+
+### Skills CLI (recommended)
+
+Install into Claude Code, Codex, Cursor, Windsurf, Copilot, Gemini CLI, OpenClaw, or Antigravity with one command using the [skills CLI](https://skills.sh/docs/cli):
+
+```sh
+npx skills add mdanikhasan-me/bangla-humanizer
+```
+
+### Claude Code plugin marketplace
+
+This repository includes native plugin manifests for Claude Code (`.claude-plugin/`), Codex (`.codex-plugin/`), Cursor (`.cursor-plugin/`), GitHub Copilot (`.copilot-plugin/`), and universal agents (`.agents/plugins/`).
+
+In Claude Code:
+
+```text
+/plugin marketplace add mdanikhasan-me/bangla-humanizer
+/plugin install bangla-humanizer@bangla-humanizer
+```
+
+### Manual ZIP install (no Node.js needed)
+
+1. [Download `bangla-humanizer-skill.zip`](https://github.com/mdanikhasan-me/bangla-humanizer/releases/latest/download/bangla-humanizer-skill.zip).
 2. Extract the archive.
-3. Move the extracted `banglabolo` directory into the appropriate personal skill directory. On Windows, `~` refers to your user profile directory.
+3. Move the `bangla-humanizer` folder into your agent's skill directory:
 
 | Agent | Personal skill directory |
 | --- | --- |
-| Claude Code | `~/.claude/skills/banglabolo/` |
-| Codex | `~/.agents/skills/banglabolo/` |
+| Claude Code | `~/.claude/skills/bangla-humanizer/` |
+| Codex / Universal | `~/.agents/skills/bangla-humanizer/` |
+| Cursor | `~/.cursor/skills/bangla-humanizer/` |
+| Antigravity | `~/.gemini/config/skills/bangla-humanizer/` |
 
-Other skill-capable agents can import the same directory through their own skill management interface. Installation and automatic activation depend on the host and its version.
+On Windows, `~` means your user profile folder (`C:\Users\<name>\`). The ZIP includes `SKILL.md`, all five Bangladesh writing references, the optional Python punctuation checker, and the MIT license.
 
-The download contains the skill, its references, the optional checker and the license. It does not contain the website, images or animation. Python is only needed if you want to run the checker.
+### ChatGPT, Claude web, and Gemini web
 
-### Skills CLI
+Attach [`SKILL.md`](SKILL.md) to any chat and ask the model to follow it. Attach a file from [`references/`](references/) when you want extra examples for chat wording or regional usage.
 
-If Node.js is available, install from the repository using the [skills CLI](https://skills.sh/docs/cli):
+### Direct URL discovery
+
+Compatible clients can also discover the SHA-256-verified archive directly from the website's [Agent Skills discovery index](https://mdanikhasan-me.github.io/bangla-humanizer/.well-known/agent-skills/index.json):
 
 ```sh
-npx skills add mdanikhasan-me/BanglaBolo
+npx skills add https://mdanikhasan-me.github.io/bangla-humanizer/ --list
 ```
-
-Choose your agent when prompted. The ZIP installation above is also available.
-
-The website also exposes a [project-scoped Agent Skills discovery index](https://mdanikhasan-me.github.io/BanglaBolo/.well-known/agent-skills/index.json) with a SHA-256-verified archive for compatible clients.
-
-### Regular chat models
-
-Attach [SKILL.md](SKILL.md) to a conversation and ask the model to follow it. Attach the relevant reference file if the task needs more detailed guidance. A chat model without code execution can still follow the language rules, but cannot run the checker.
 
 ## Usage
 
-Ask your agent to use BanglaBolo, then specify the intended reader and what you want done. If the relationship between the speaker and reader is clear from the source, you do not need to spell it out.
+Invoke `/bangla-humanizer` (or ask your agent to use Bangla Humanizer) and name the reader and goal:
 
 ```text
-Use BanglaBolo to rewrite this message for a friend in Bangladesh.
+Use bangla-humanizer to rewrite this message for a friend in Bangladesh.
 Keep the meaning and the casual tone.
 ```
 
 ```text
-Translate this product description into natural Bangladeshi Bengali.
-Keep every price, condition and technical specification unchanged.
+Use bangla-humanizer to translate this product description into natural Bangladeshi Bengali.
+Keep every price, condition, and technical spec unchanged.
 ```
 
 ```text
-Use BanglaBolo to edit this notice. Keep it professional and easy
-to understand. Leave any sentences that are already natural unchanged.
+Use bangla-humanizer to convert this Banglish message into Bengali script.
+Keep the exact tone and uncertainty.
 ```
 
+```text
+Use bangla-humanizer to edit this notice so it reads clearly and politely.
+Leave sentences that already sound natural unchanged.
+```
 
 ## Before and after
 
 ### Everyday message
 
-| Before | With BanglaBolo |
+| AI or stiff Bangla | With Bangla Humanizer |
 | :--- | :--- |
 | আমি তোমাকে কাজটি আজ শেষ করতে বলিনি। আমি শুধু জানতে চাইছি কাজটি কখন শেষ হতে পারে। | আজকে কাজটা শেষ করতে বলিনি। শুধু জানতে চাইছি, কখন শেষ হতে পারে? |
 
-The speaker wants to know when the work might finish. There is no deadline in the request.
+The speaker asks when the work might finish without adding a deadline.
 
-### Formal message
+### Formal request
 
-| Before | With BanglaBolo |
+| AI or stiff Bangla | With Bangla Humanizer |
 | :--- | :--- |
 | স্যার, ব্যক্তিগত কিছু সমস্যার কারণে নির্ধারিত সময়ের মধ্যে অ্যাসাইনমেন্টটি সম্পন্ন করা আমার পক্ষে সম্ভব হচ্ছে না। এমতাবস্থায়, অ্যাসাইনমেন্ট জমাদানের সময়সীমা আরও দুই দিন বৃদ্ধি করার জন্য আপনার কাছে বিনীত অনুরোধ জানাচ্ছি। | স্যার, ব্যক্তিগত কিছু সমস্যার কারণে নির্ধারিত সময়ের মধ্যে অ্যাসাইনমেন্টটি শেষ করতে পারছি না। জমা দেওয়ার জন্য আরও দুই দিন সময় পেলে উপকৃত হতাম। |
 
-The request stays respectful without unnecessary official-sounding words.
+The message stays respectful and cuts official filler.
 
-### Software
+### Customer support
 
-| Before | With BanglaBolo |
+| AI or stiff Bangla | With Bangla Humanizer |
+| :--- | :--- |
+| আপনি যে সমস্যাটির সম্মুখীন হচ্ছেন, সেটি পুনরায় ঘটলে অনুগ্রহপূর্বক আমাদের অবগত করুন। | সমস্যাটা আবার হলে দয়া করে আমাদের জানাবেন। |
+
+### Software copy
+
+| AI or stiff Bangla | With Bangla Humanizer |
 | :--- | :--- |
 | সফটওয়্যারটি ইমেইলের খসড়া প্রস্তুত করে সংরক্ষণ করতে সক্ষম। ব্যবহারকারীর অনুমোদন ব্যতীত এটি ইমেইল প্রেরণ করে না। | সফটওয়্যারটা ইমেইল লিখে ড্রাফট হিসেবে সেভ করে রাখতে পারে। ব্যবহারকারী অনুমতি না দিলে ইমেইল পাঠায় না। |
 
-Familiar software terms make the feature easier to recognize. The permission requirement stays intact.
+Familiar software terms (`ড্রাফট`, `সেভ`) make the UI clear while keeping the permission rule exact.
 
-### Banglish
+### Banglish to Bangla
 
-| Before | With BanglaBolo |
+| Banglish input | With Bangla Humanizer |
 | :--- | :--- |
 | kalke ashbo kina ekhono sure na, raat e janabo. | কালকে আসব কি না এখনো শিওর না, রাতে জানাব। |
 
-These examples illustrate the intended style. They are not independent benchmark results.
+### Already natural text
 
-## Remote MCP integration
+| Input | With Bangla Humanizer |
+| :--- | :--- |
+| আজকে একটু দেরি হবে। বাসায় পৌঁছে জানাব। | আজকে একটু দেরি হবে। বাসায় পৌঁছে জানাব। |
 
-BanglaBolo also includes a remote [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server for compatible AI clients. It exposes task-specific tools for humanization, translation, rewriting, Banglish conversion, quality review and tone adaptation.
+These examples show the intended editing style. They are not independent benchmark results.
 
-The server is in [`mcp/`](mcp/README.md) and targets Cloudflare Workers' free tier. It does not call a paid language model API: it supplies BanglaBolo's writing instructions to the connected AI model, which performs the actual language task. The server does not persist submitted text.
+## বাংলা সারাংশ
 
-See the [MCP setup and deployment guide](mcp/README.md). A Cloudflare account is required to publish the remote endpoint. The GitHub deployment workflow also requires Cloudflare API credentials stored as repository Actions secrets.
+**Bangla Humanizer** হলো Claude Code, Codex, Cursor, ChatGPT ও অন্যান্য AI এজেন্টের জন্য তৈরি একটি ফ্রি ওপেন-সোর্স **বাংলা হিউম্যানাইজার স্কিল**।
+
+- AI দিয়ে লেখা রোবোটিক বা অনুবাদ-নির্ভর বাংলাকে বাংলাদেশের স্বাভাবিক প্রমিত চলিত বাংলায় রূপান্তর করে।
+- মূল তথ্য, সংখ্যা, তারিখ, শর্ত ও বক্তার উদ্দেশ্য ঠিক রাখে।
+- সম্পর্ক অনুযায়ী `আপনি`, `তুমি` ও `তুই` ঠিক রাখে।
+- **বাংলিশ (Banglish)** লেখা বুঝে স্বাভাবিক বাংলা লিপিতে রূপান্তর করে।
+- আলাদা কোনো পেইড API লাগে না; আপনার ব্যবহৃত AI মডেলেই কাজ করে।
+
+বাংলায় সম্পূর্ণ নির্দেশিকা পড়ুন: [AI দিয়ে লেখা বাংলা স্বাভাবিক করার উপায়](https://mdanikhasan-me.github.io/bangla-humanizer/bn/bangla-humanizer/)।
+
+## Remote MCP server
+
+This repository also includes a remote [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server in [`mcp/`](mcp/README.md) built for Cloudflare Workers' free tier. It exposes seven read-only tools:
+
+| Tool | Purpose |
+| --- | --- |
+| `humanize_bangla` | Prepare instructions to humanize AI-generated Bengali into natural `bn-BD` |
+| `translate_to_bangla` | Prepare natural Bangladeshi Bangla translation instructions |
+| `rewrite_bangla` | Prepare targeted editing instructions without unnecessary rewrites |
+| `convert_banglish` | Prepare Banglish-to-Bengali reconstruction instructions |
+| `check_bangla_quality` | Prepare qualitative review criteria for idiom, register, and meaning |
+| `adapt_bangla_tone` | Prepare audience and tone adaptation instructions |
+| `bangla_humanizer_capabilities` | List tools and execution boundaries |
+
+The server does not call an external LLM API and does not store submitted text. Read the [MCP server guide](https://mdanikhasan-me.github.io/bangla-humanizer/mcp/) or [`mcp/README.md`](mcp/README.md).
 
 ## How it works
 
-The skill first works out what the speaker means and who will read the text. It then chooses vocabulary for that particular subject. A software developer might naturally use a familiar English technical term, while a family conversation may need no English at all.
+1. **Read the situation:** Identify the speaker, reader, relationship, medium, and goal. Pick `আপনি`, `তুমি`, or `তুই` based on the real relationship.
+2. **Lock the meaning:** Keep every fact, number, date, condition, negation, and level of certainty exact.
+3. **Choose natural Bangladeshi wording:** Pick familiar Bangladeshi verbs and domain terms instead of dictionary translations.
+4. **Edit only what sounds off:** Rebuild awkward clauses and leave already natural lines unchanged.
+5. **Verify as the reader:** Check flow, register, and punctuation before returning the final Bangla text.
 
-Next, the agent arranges the ideas so they read as a connected passage. It checks whether the rewrite has changed a fact, a condition, the level of politeness or the speaker's intention. If the original already sounds natural, it can stay unchanged.
+Core rules live in [`SKILL.md`](SKILL.md). Extra references live in [`references/`](references/):
 
-You can specify an everyday, professional or formal tone in your request. The same skill handles each one. For example:
+- [`references/bd-composition.md`](references/bd-composition.md): Core Bangladeshi composition decisions
+- [`references/contextual-decisions.md`](references/contextual-decisions.md): Vocabulary by domain and thought flow checks
+- [`references/natural-bangla.md`](references/natural-bangla.md): Structural examples and common failure modes
+- [`references/chat-expressions.md`](references/chat-expressions.md): Everyday chat markers and pragmatic risks
+- [`references/region-usage.md`](references/region-usage.md): Bangladesh and West Bengal word usage with caveats
 
-```text
-Use BanglaBolo to write this message to my teacher in formal Bangla.
-Keep it respectful and easy to understand. Do not change the facts.
-```
+## Punctuation and Unicode checker
 
-[SKILL.md](SKILL.md) contains the main instructions. The [contextual writing guide](references/contextual-decisions.md) explains vocabulary choices and sentence flow. The [structural examples](references/natural-bangla.md), [chat expressions](references/chat-expressions.md) and [regional notes](references/region-usage.md) are available for additional context.
-
-## Punctuation checker
-
-The optional Python checker reads UTF-8 text and reports a subset of punctuation and Unicode issues without modifying the file. It does not judge naturalness or meaning.
-
-Run it from the repository directory with Python 3.8 or newer:
+The optional Python script checks UTF-8 Bangla text for mechanical issues without changing the file. It requires Python 3.8 or newer and zero third-party packages:
 
 ```sh
 python scripts/check_punctuation.py passage.txt
 ```
 
-Protect exact URLs, code or other immutable spans if necessary:
+Protect literal URLs, code, or quotes when needed:
 
 ```sh
 python scripts/check_punctuation.py passage.txt --protect 'https://example.org/a—b'
 ```
 
-| Check | What it reports |
-| --- | --- |
-| Dash punctuation | U+2013, U+2014 and U+2015 outside recognized ranges or protected spans |
-| Unicode | Non-NFC sequences, zero-width spaces and U+FEFF |
-| Digits | Mixed Bengali and ASCII digits within a numeric token |
-| Spacing and danda | Selected spacing problems and possible ASCII substitutes for the Bengali danda |
+It checks dash punctuation (`U+2013`, `U+2014`, `U+2015` outside ranges), non-NFC Unicode, zero-width spaces, BOM markers, mixed Bengali/ASCII digits, spacing issues, and ASCII substitutes for the Bengali danda (`।`). You can also run the exact same checker locally in your browser on the [free Bangla punctuation checker](https://mdanikhasan-me.github.io/bangla-humanizer/bangla-punctuation-checker/) page.
 
-Conventional hyphens such as Python-এ and দু-একবার are allowed. Exact quotes and unchanged text should not be checked as new writing. Some findings are heuristic and need a contextual review.
+## Testing and evaluation
 
-Exit codes: `0` no findings, `1` findings, `2` input or usage error.
-
-## Testing
-
-Run the checker tests:
+Run the 24 unit tests for the punctuation checker:
 
 ```sh
 python -m unittest discover -s tests -v
 ```
 
-The test suite contains 24 unit tests for the checker. To evaluate writing quality, compare the same model with and without BanglaBolo under identical prompts and settings, then ask Bangladeshi readers to assess naturalness, register and meaning preservation without knowing which output used the skill.
+Run the MCP server unit tests:
 
-Version 1.0.1 incorporates feedback from the maintainer on conversational and formal writing. An independent comparison of writing quality has not been completed. See [evaluation notes](docs/BENCHMARK.md) and [checker test runs](https://github.com/mdanikhasan-me/BanglaBolo/actions/workflows/checker.yml).
+```sh
+cd mcp && npm test
+```
+
+The checker verifies mechanical punctuation and Unicode rules only. It does not score writing naturalness. To evaluate writing quality honestly, run the same model with and without Bangla Humanizer on the public [20-case evaluation challenge](https://mdanikhasan-me.github.io/bangla-humanizer/evaluation/challenge.json) and have Bangladeshi readers compare outputs blind. See [`docs/BENCHMARK.md`](docs/BENCHMARK.md).
 
 ## Repository structure
 
 | Path | Contents |
 | --- | --- |
-| [`SKILL.md`](SKILL.md) | Core writing instructions |
-| [`references/contextual-decisions.md`](references/contextual-decisions.md) | Vocabulary, tone and sentence flow |
-| [`references/natural-bangla.md`](references/natural-bangla.md) | Sentence structure and failure modes |
-| [`references/chat-expressions.md`](references/chat-expressions.md) | Conversational wording |
-| [`references/region-usage.md`](references/region-usage.md) | Register and regional guidance |
-| [`scripts/check_punctuation.py`](scripts/check_punctuation.py) | Optional UTF-8 text checker |
-| [`tests/test_punctuation.py`](tests/test_punctuation.py) | Checker unit tests |
-| [`.github/workflows/checker.yml`](.github/workflows/checker.yml) | GitHub Actions test configuration |
+| [`SKILL.md`](SKILL.md) | Core Bangla humanizer agent skill instructions |
+| [`references/`](references/) | Five optional Bangladeshi Bengali writing references |
+| [`scripts/check_punctuation.py`](scripts/check_punctuation.py) | Optional zero-dependency UTF-8 punctuation and Unicode checker |
+| [`tests/test_punctuation.py`](tests/test_punctuation.py) | 24 unit tests for the checker |
+| [`mcp/`](mcp/) | Free-hostable Cloudflare Workers remote MCP server |
+| [`.claude-plugin/`](.claude-plugin/) | Native Claude Code plugin and marketplace manifests |
+| [`.codex-plugin/`](.codex-plugin/), [`.cursor-plugin/`](.cursor-plugin/), [`.copilot-plugin/`](.copilot-plugin/), [`.agents/plugins/`](.agents/plugins/) | Native plugin manifests for Codex, Cursor, Copilot, and Antigravity |
+| [`skills.sh.json`](skills.sh.json) | Skills CLI grouping metadata |
+| [`website/`](website/) | Static documentation site, bilingual guides, and browser checker |
 
-## Downloads and releases
+## Documentation and free tools
 
-Use [banglabolo-skill.zip](https://github.com/mdanikhasan-me/BanglaBolo/releases/latest/download/banglabolo-skill.zip) to install BanglaBolo. GitHub's automatically generated source archives are for development and include the rest of the repository. The installable ZIP excludes the website and all promotional media.
+- [Bangla Humanizer homepage](https://mdanikhasan-me.github.io/bangla-humanizer/)
+- [বাংলা হিউম্যানাইজার (বাংলা হোমপেজ)](https://mdanikhasan-me.github.io/bangla-humanizer/bn/)
+- [AI দিয়ে লেখা বাংলা স্বাভাবিক করার উপায়](https://mdanikhasan-me.github.io/bangla-humanizer/bn/bangla-humanizer/)
+- [How to humanize AI-generated Bangla](https://mdanikhasan-me.github.io/bangla-humanizer/bangla-humanizer/)
+- [Bangla humanizer prompts for ChatGPT, Claude, and Gemini](https://mdanikhasan-me.github.io/bangla-humanizer/bangla-ai-prompts/)
+- [Convert Banglish to Bengali script](https://mdanikhasan-me.github.io/bangla-humanizer/banglish-to-bangla/)
+- [Free browser Bangla punctuation and Unicode checker](https://mdanikhasan-me.github.io/bangla-humanizer/bangla-punctuation-checker/)
+- [Bangla writing examples: before and after](https://mdanikhasan-me.github.io/bangla-humanizer/bangla-writing-examples/)
+- [Install Bangla Humanizer in Claude Code, Codex, and Cursor](https://mdanikhasan-me.github.io/bangla-humanizer/install-bangla-writing-skill/)
+- [Remote MCP server guide](https://mdanikhasan-me.github.io/bangla-humanizer/mcp/)
+- [Complete skill documentation](https://mdanikhasan-me.github.io/bangla-humanizer/skill-documentation/)
+- [Natural Bangladeshi Bengali: sentence structure](https://mdanikhasan-me.github.io/bangla-humanizer/natural-bangla-reference/)
+- [Bangla chat expressions and conversational register](https://mdanikhasan-me.github.io/bangla-humanizer/bangla-chat-expressions/)
+- [Bangladeshi and West Bengali word usage](https://mdanikhasan-me.github.io/bangla-humanizer/bangla-regional-usage/)
+- [Evaluation protocol and 20-case challenge](https://mdanikhasan-me.github.io/bangla-humanizer/evaluation/)
+- [Watch the short introduction film](https://mdanikhasan-me.github.io/bangla-humanizer/watch/)
+- [About, privacy, and contact](https://mdanikhasan-me.github.io/bangla-humanizer/about/)
+
+Machine-readable endpoints: [`llms.txt`](https://mdanikhasan-me.github.io/bangla-humanizer/llms.txt) · [`llms-full.txt`](https://mdanikhasan-me.github.io/bangla-humanizer/llms-full.txt) · [`skill.json`](https://mdanikhasan-me.github.io/bangla-humanizer/skill.json) · [`examples.json`](https://mdanikhasan-me.github.io/bangla-humanizer/examples.json) · [`.well-known/agent-skills/index.json`](https://mdanikhasan-me.github.io/bangla-humanizer/.well-known/agent-skills/index.json)
 
 ## Contributing
 
-If a line sounds awkward, share the original text, the output, the intended reader and how you would say it instead. Explain any change in meaning or tone. Examples the model should leave unchanged are also useful.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for reporting issues and testing changes.
-
-## Free Bengali writing resources
-
-- [Browser punctuation checker](https://mdanikhasan-me.github.io/BanglaBolo/bangla-punctuation-checker/). checks mechanical punctuation, Unicode and spacing locally without sending text to a server.
-- [20-case evaluation challenge](https://mdanikhasan-me.github.io/BanglaBolo/evaluation/challenge.json). public writing prompts with meaning-preservation criteria, not independent scores.
-
-## Documentation and examples
-
-- [AI দিয়ে লেখা বাংলা স্বাভাবিক করার উপায় (বাংলায় নির্দেশিকা)](https://mdanikhasan-me.github.io/BanglaBolo/bn/bangla-humanizer/)
-- [How to humanize AI-generated Bangla](https://mdanikhasan-me.github.io/BanglaBolo/bangla-humanizer/)
-- [Convert Banglish to Bengali script](https://mdanikhasan-me.github.io/BanglaBolo/banglish-to-bangla/)
-- [Bangla writing examples: before and after](https://mdanikhasan-me.github.io/BanglaBolo/bangla-writing-examples/)
-- [Install BanglaBolo in Claude Code and Codex](https://mdanikhasan-me.github.io/BanglaBolo/install-bangla-writing-skill/)
-- [BanglaBolo skill documentation](https://mdanikhasan-me.github.io/BanglaBolo/skill-documentation/)
-- [Natural Bangladeshi Bengali: sentence structure](https://mdanikhasan-me.github.io/BanglaBolo/natural-bangla-reference/)
-- [Bangla chat expressions and conversational register](https://mdanikhasan-me.github.io/BanglaBolo/bangla-chat-expressions/)
-- [Bangladeshi and West Bengali word usage](https://mdanikhasan-me.github.io/BanglaBolo/bangla-regional-usage/)
-- [How BanglaBolo is evaluated](https://mdanikhasan-me.github.io/BanglaBolo/evaluation/)
-- [Watch the BanglaBolo introduction](https://mdanikhasan-me.github.io/BanglaBolo/watch/)
-
-[Machine-readable skill manifest](https://mdanikhasan-me.github.io/BanglaBolo/skill.json) · [Curated examples](https://mdanikhasan-me.github.io/BanglaBolo/examples.json)
+If a sentence sounds unnatural, open an issue with the original text, the rewrite, who will read it, and how you would write it. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Creator
 
-I’m [MD Anik Hasan](https://mdanikhasan.com/about/). I built and maintain BanglaBolo. I also made the intro film and wrote about the [motion design for BanglaBolo and Salty Steak](https://mdanikhasan.com/services/branding/).
+Built and maintained by [MD Anik Hasan](https://mdanikhasan.com/about/). Motion design notes for the short intro film are on [mdanikhasan.com/services/branding/](https://mdanikhasan.com/services/branding/).
 
 ## License
 

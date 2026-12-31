@@ -1,0 +1,17 @@
+{
+  "name": "bangla-humanizer",
+  "plugins": [
+    {
+      "name": "bangla-humanizer",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

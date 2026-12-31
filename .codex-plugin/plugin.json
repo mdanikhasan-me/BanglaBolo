@@ -1,0 +1,35 @@
+{
+  "name": "bangla-humanizer",
+  "version": "1.1.0",
+  "description": "Humanize AI-generated Bangla (Bengali) text into natural Bangladeshi Bangla (bn-BD) and convert Banglish to Bengali script.",
+  "author": {
+    "name": "MD Anik Hasan",
+    "url": "https://mdanikhasan.com/"
+  },
+  "homepage": "https://mdanikhasan-me.github.io/bangla-humanizer/",
+  "repository": "https://github.com/mdanikhasan-me/bangla-humanizer",
+  "license": "MIT",
+  "keywords": [
+    "bangla-humanizer",
+    "bengali-humanizer",
+    "ai-humanizer",
+    "bangla",
+    "bengali",
+    "banglish",
+    "writing"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "Bangla Humanizer",
+    "shortDescription": "Make AI-written Bangla sound natural for readers in Bangladesh",
+    "longDescription": "Bangla Humanizer rewrites stiff or translated Bengali prose into contemporary Bangladeshi standard colloquial Bangla (bn-BD) without changing facts, numbers, or intent. It handles casual messages, formal notices, software text, and Banglish conversion.",
+    "category": "Productivity",
+    "developerName": "MD Anik Hasan",
+    "websiteUrl": "https://mdanikhasan-me.github.io/bangla-humanizer/",
+    "defaultPrompt": [
+      "Use $bangla-humanizer to rewrite this Bengali message so it sounds natural in Bangladesh.",
+      "Humanize this AI-generated Bangla draft without changing any facts.",
+      "Convert this Banglish message into natural Bengali script."
+    ]
+  }
+}

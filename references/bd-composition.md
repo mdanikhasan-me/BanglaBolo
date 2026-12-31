@@ -1,6 +1,6 @@
 # Bangladesh composition guide
 
-This reference supports the recovered Beta 4 core. It consolidates the practical decisions already present in the published BanglaBolo references. It is guidance for editing, not a frequency study or a naturalness score.
+This reference supports the recovered Beta 4 core. It consolidates the practical decisions already present in the published Bangla Humanizer references. It is guidance for editing, not a frequency study or a naturalness score.
 
 ## Choose the expression for the reader and subject
 

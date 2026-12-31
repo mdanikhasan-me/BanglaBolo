@@ -1,8 +1,8 @@
 {
-  "name": "BanglaBolo curated writing examples",
+  "name": "Bangla Humanizer curated writing examples",
   "description": "Illustrative examples; not independently scored or held-out evaluation data.",
   "language": "bn-BD",
-  "source": "https://github.com/mdanikhasan-me/BanglaBolo/blob/main/README.md",
+  "source": "https://github.com/mdanikhasan-me/bangla-humanizer/blob/main/README.md",
   "license": "MIT",
   "examples": [
     {

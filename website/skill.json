@@ -1,37 +1,59 @@
 {
-  "name": "banglabolo",
-  "displayName": "BanglaBolo",
-  "version": "1.0.2",
-  "description": "Free, MIT-licensed Bangla humanizer and writing skill for Claude Code, Codex and other AI agents. Edit, translate and humanize Bangladeshi Bengali, including Banglish.",
+  "name": "bangla-humanizer",
+  "displayName": "Bangla Humanizer",
+  "formerly": "BanglaBolo",
+  "version": "1.1.0",
+  "description": "Free, MIT-licensed Bangla AI humanizer and Bengali writing skill for Claude Code, Codex, Cursor, Copilot, Gemini CLI, Antigravity, and MCP. Turns robotic Bengali and Banglish into natural Bangladeshi Bangla (bn-BD).",
   "license": "MIT",
-  "website": "https://mdanikhasan-me.github.io/BanglaBolo/",
-  "repository": "https://github.com/mdanikhasan-me/BanglaBolo",
-  "skill": "https://mdanikhasan-me.github.io/BanglaBolo/SKILL.md",
-  "download": "https://github.com/mdanikhasan-me/BanglaBolo/releases/latest/download/banglabolo-skill.zip",
-  "documentation": "https://mdanikhasan-me.github.io/BanglaBolo/skill-documentation/",
-  "examples": "https://mdanikhasan-me.github.io/BanglaBolo/examples.json",
-  "evaluation": "https://mdanikhasan-me.github.io/BanglaBolo/evaluation/",
+  "website": "https://mdanikhasan-me.github.io/bangla-humanizer/",
+  "repository": "https://github.com/mdanikhasan-me/bangla-humanizer",
+  "skill": "https://mdanikhasan-me.github.io/bangla-humanizer/SKILL.md",
+  "download": "https://github.com/mdanikhasan-me/bangla-humanizer/releases/latest/download/bangla-humanizer-skill.zip",
+  "documentation": "https://mdanikhasan-me.github.io/bangla-humanizer/skill-documentation/",
+  "mcpGuide": "https://mdanikhasan-me.github.io/bangla-humanizer/mcp/",
+  "promptsGuide": "https://mdanikhasan-me.github.io/bangla-humanizer/bangla-ai-prompts/",
+  "examples": "https://mdanikhasan-me.github.io/bangla-humanizer/examples.json",
+  "evaluation": "https://mdanikhasan-me.github.io/bangla-humanizer/evaluation/",
+  "about": "https://mdanikhasan-me.github.io/bangla-humanizer/about/",
   "languages": [
     "bn-BD",
     "en"
+  ],
+  "keywords": [
+    "bangla humanizer",
+    "bengali humanizer",
+    "bangla ai humanizer",
+    "bengali ai humanizer",
+    "humanize bangla ai text",
+    "banglish to bangla",
+    "claude code skill",
+    "codex skill",
+    "cursor skill",
+    "agent skills",
+    "mcp server",
+    "বাংলা হিউম্যানাইজার"
   ],
   "format": "Agent Skills",
   "requiresSeparateApi": false,
   "optionalChecker": "Python 3.8+",
   "installation": {
+    "cli": "npx skills add mdanikhasan-me/bangla-humanizer",
+    "claudeCodePlugin": "/plugin marketplace add mdanikhasan-me/bangla-humanizer",
     "manual": [
-      "~/.claude/skills/banglabolo/",
-      "~/.agents/skills/banglabolo/"
-    ],
-    "cli": "npx skills add mdanikhasan-me/BanglaBolo"
+      "~/.claude/skills/bangla-humanizer/",
+      "~/.agents/skills/bangla-humanizer/",
+      "~/.cursor/skills/bangla-humanizer/"
+    ]
   },
   "localizedGuides": {
-    "en": "https://mdanikhasan-me.github.io/BanglaBolo/bangla-humanizer/",
-    "bn-BD": "https://mdanikhasan-me.github.io/BanglaBolo/bn/bangla-humanizer/"
+    "en": "https://mdanikhasan-me.github.io/bangla-humanizer/bangla-humanizer/",
+    "bn-BD": "https://mdanikhasan-me.github.io/bangla-humanizer/bn/bangla-humanizer/",
+    "bnHome": "https://mdanikhasan-me.github.io/bangla-humanizer/bn/"
   },
   "tools": {
-    "punctuationChecker": "https://mdanikhasan-me.github.io/BanglaBolo/bangla-punctuation-checker/"
+    "punctuationChecker": "https://mdanikhasan-me.github.io/bangla-humanizer/bangla-punctuation-checker/",
+    "mcpServer": "https://mdanikhasan-me.github.io/bangla-humanizer/mcp/"
   },
-  "evaluationChallenge": "https://mdanikhasan-me.github.io/BanglaBolo/evaluation/challenge.json",
-  "agentSkillsDiscovery": "https://mdanikhasan-me.github.io/BanglaBolo/.well-known/agent-skills/index.json"
+  "evaluationChallenge": "https://mdanikhasan-me.github.io/bangla-humanizer/evaluation/challenge.json",
+  "agentSkillsDiscovery": "https://mdanikhasan-me.github.io/bangla-humanizer/.well-known/agent-skills/index.json"
 }

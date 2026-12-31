@@ -1,9 +1,9 @@
 {
-  "name": "@banglabolo/mcp-server",
-  "version": "1.0.2",
+  "name": "@bangla-humanizer/mcp-server",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "Remote MCP server for BanglaBolo writing guidance",
+  "description": "Remote MCP server for Bangla Humanizer Bangladeshi Bengali writing guidance",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",

@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: banglabolo-release
+  group: bangla-humanizer-release
   cancel-in-progress: false
 
 jobs:
@@ -27,38 +27,47 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Build skill archive
         run: |
-          git archive --format=zip --prefix=banglabolo/ --output=banglabolo-skill.zip HEAD SKILL.md references scripts LICENSE
-          sha256sum banglabolo-skill.zip > banglabolo-skill.zip.sha256
+          git archive --format=zip --prefix=bangla-humanizer/ --output=bangla-humanizer-skill.zip HEAD SKILL.md references scripts LICENSE
+          sha256sum bangla-humanizer-skill.zip > bangla-humanizer-skill.zip.sha256
       - name: Verify the skill archive
         run: |
           python - <<'PY'
           from zipfile import ZipFile
-          with ZipFile('banglabolo-skill.zip') as archive:
+          with ZipFile('bangla-humanizer-skill.zip') as archive:
               names = archive.namelist()
-              assert 'banglabolo/SKILL.md' in names
-              allowed = {'banglabolo/', 'banglabolo/SKILL.md', 'banglabolo/LICENSE'}
-              assert all(n in allowed or n.startswith(('banglabolo/references/', 'banglabolo/scripts/')) for n in names), names
+              assert 'bangla-humanizer/SKILL.md' in names
+              assert 'bangla-humanizer/references/bd-composition.md' in names
+              allowed = {'bangla-humanizer/', 'bangla-humanizer/SKILL.md', 'bangla-humanizer/LICENSE'}
+              assert all(n in allowed or n.startswith(('bangla-humanizer/references/', 'bangla-humanizer/scripts/')) for n in names), names
               assert not any(n.lower().endswith(('.gif', '.mp4', '.svg', '.png', '.jpg', '.webm')) for n in names), names
               print('\n'.join(names))
           PY
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: v1.0.2
+          TAG: v1.1.0
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "Release already exists."
             exit 0
           fi
           cat > release-notes.md <<'EOF'
-          This release restores the recovered Beta 4 writing core.
+          BanglaBolo is now **Bangla Humanizer** (`mdanikhasan-me/bangla-humanizer`).
 
-          The skill gives more precise attention to the speaker, recipient, relationship, domain vocabulary and the flow of connected ideas. It preserves facts, conditions, uncertainty and the intended speech act. The existing references and optional punctuation checker remain available.
+          ### What changed
+
+          - Renamed the repository, skill slug (`bangla-humanizer`), release archive (`bangla-humanizer-skill.zip`), and GitHub Pages URL (`https://mdanikhasan-me.github.io/bangla-humanizer/`).
+          - Updated the `SKILL.md` description with clear English and Bengali search and activation terms while keeping the Beta 4 Bangladeshi writing core intact.
+          - Added native plugin manifests for Claude Code, Codex, Cursor, GitHub Copilot, and universal agents, plus `CITATION.cff`.
+          - Included all five reference guides (`bd-composition.md`, `contextual-decisions.md`, `natural-bangla.md`, `chat-expressions.md`, `region-usage.md`) inside the skill archive.
+          - Synced website documentation, `llms.txt`, and `llms-full.txt`, and added dedicated pages for Bengali users (`/bn/`), Bangla AI prompts (`/bangla-ai-prompts/`), MCP setup (`/mcp/`), and project details (`/about/`).
 
           ### Install or update
 
-          Download `banglabolo-skill.zip` and extract the `banglabolo` directory. Replace your existing skill directory with the new one. See the [installation guide](https://github.com/mdanikhasan-me/BanglaBolo#installation) for Claude Code, Codex and other agents.
+          ```sh
+          npx skills add mdanikhasan-me/bangla-humanizer
+          ```
 
-          The checker verifies selected punctuation and Unicode rules. It does not measure writing quality. Independent native reader evaluation remains open.
+          Or download `bangla-humanizer-skill.zip`, extract `bangla-humanizer/`, and copy it into `~/.claude/skills/bangla-humanizer/` or `~/.agents/skills/bangla-humanizer/`.
           EOF
-          gh release create "$TAG" banglabolo-skill.zip banglabolo-skill.zip.sha256 --target "$GITHUB_SHA" --title "BanglaBolo v1.0.2" --notes-file release-notes.md --latest
+          gh release create "$TAG" bangla-humanizer-skill.zip bangla-humanizer-skill.zip.sha256 --target "$GITHUB_SHA" --title "Bangla Humanizer v1.1.0" --notes-file release-notes.md --latest

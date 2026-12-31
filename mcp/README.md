@@ -1,10 +1,10 @@
-# BanglaBolo MCP Server
+# Bangla Humanizer MCP Server
 
-A remote [Model Context Protocol](https://modelcontextprotocol.io/) server that exposes BanglaBolo's Bangladesh-focused writing rules to compatible AI clients.
+A remote [Model Context Protocol](https://modelcontextprotocol.io/) server that exposes Bangla Humanizer's Bangladeshi Bengali writing rules to compatible AI clients.
 
 ## What it does
 
-The server exposes six task-specific tools and one capability tool:
+The server exposes six task tools and one capability tool:
 
 | Tool | Purpose |
 | --- | --- |
@@ -14,23 +14,23 @@ The server exposes six task-specific tools and one capability tool:
 | `convert_banglish` | Prepare Banglish reconstruction instructions |
 | `check_bangla_quality` | Prepare a qualitative review using explicit criteria |
 | `adapt_bangla_tone` | Prepare audience and tone adaptation instructions |
-| `banglabolo_capabilities` | Describe the available tools and execution boundary |
+| `bangla_humanizer_capabilities` | Describe the available tools and execution boundary |
 
-**Important:** this server does not contain or call a language model. It returns the relevant BanglaBolo instructions and source text to the connected AI model, which performs the actual writing or review. No OpenAI API key is required. The server does not persist submitted text.
+**Important:** this server does not call a language model API. It returns the Bangla Humanizer instructions and source text to the connected AI model, which writes or reviews the text. No OpenAI or Anthropic API key is needed, and the server does not store submitted text.
 
 ## Free hosting
 
-The project targets Cloudflare Workers. Its stateless Streamable HTTP handler requires no Durable Object, database or paid inference API. Cloudflare's Free plan has usage limits; check the current Cloudflare Workers pricing before deploying.
+The server runs on Cloudflare Workers using a stateless Streamable HTTP handler with no database or paid inference API. Check Cloudflare's current Workers free plan limits before deploying.
 
 After deployment, the endpoint is:
 
-`https://banglabolo-mcp.<your-workers-subdomain>.workers.dev/mcp`
+`https://bangla-humanizer-mcp.<your-workers-subdomain>.workers.dev/mcp`
 
-The root URL returns a small health response. The MCP endpoint must be opened by an MCP client, not a normal browser tab.
+The root URL returns a small JSON health response. Open the `/mcp` endpoint from an MCP client, not a normal browser tab.
 
 ## Local development
 
-Requirements: Node.js 20 or newer and npm.
+Requires Node.js 20 or newer and npm.
 
 ```sh
 cd mcp
@@ -39,31 +39,31 @@ npm test
 npm run dev
 ```
 
-Use an MCP client or MCP Inspector with `http://localhost:8787/mcp`.
+Connect an MCP client or MCP Inspector to `http://localhost:8787/mcp`.
 
 ## Deploy
 
 1. Create a free Cloudflare account and enable Workers.
-2. Install dependencies in this directory: `npm install`.
-3. Authenticate Wrangler: `npx wrangler login`.
-4. Deploy: `npm run deploy`.
-5. Copy the generated `workers.dev/mcp` URL into an MCP client that supports remote Streamable HTTP servers.
+2. Run `npm install` inside `mcp/`.
+3. Authenticate Wrangler with `npx wrangler login`.
+4. Deploy with `npm run deploy`.
+5. Add the generated `workers.dev/mcp` URL to your MCP client.
 
-For automated GitHub Actions deployment, add repository secrets:
+For GitHub Actions deployment, add these repository secrets:
 
 - `CLOUDFLARE_API_TOKEN`: token with permission to edit Workers.
 - `CLOUDFLARE_ACCOUNT_ID`: your Cloudflare account ID.
 
-Then run the **Deploy BanglaBolo MCP** workflow manually.
+Then trigger the **Deploy Bangla Humanizer MCP** workflow manually.
 
 ## Privacy and limits
 
-- Submitted text is processed in the request and is not written to a database or log by application code.
-- Cloudflare may process operational request metadata under its own service terms.
-- There is no account system or per-user authentication in this initial public version. Anyone with the endpoint can call the tools.
-- Input is limited to 20,000 characters per tool call.
-- Tool output is instruction context, not an independent language-quality guarantee.
+- Submitted text is handled in memory during the request and is not logged or saved by application code.
+- Cloudflare may process normal request metadata under its own service terms.
+- This initial public version has no per-user login. Anyone with the endpoint URL can call the tools.
+- Input is capped at 20,000 characters per tool call.
+- Tool output provides writing guidance, not an independent naturalness score.
 
 ## License
 
-MIT. See the repository's root LICENSE file.
+MIT. See the repository root LICENSE file.

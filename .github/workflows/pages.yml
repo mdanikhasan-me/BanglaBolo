@@ -1,4 +1,4 @@
-name: Deploy BanglaBolo website
+name: Deploy Bangla Humanizer website
 on:
   push:
     branches: [main]
@@ -33,7 +33,7 @@ jobs:
       - name: Stage shared assets
         run: |
           if [ -f assets/banglabolo.gif ] && ! command -v ffmpeg >/dev/null; then
-            sudo apt-get install -y -qq ffmpeg
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           fi
           python3 .github/scripts/prepare-film.py
       - name: Verify punctuation checker parity

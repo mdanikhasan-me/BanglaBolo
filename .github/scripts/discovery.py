@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 import json, hashlib, sys, time, zipfile
 
 ROOT = Path("website")
-BASE = "https://mdanikhasan-me.github.io/BanglaBolo/"
+BASE = "https://mdanikhasan-me.github.io/bangla-humanizer/"
 KEY = "e8c294d7a50f4b9cbac4197f08592d3e"
 NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 URLS = [x.text for x in ET.parse(ROOT/"sitemap.xml").findall("s:url/s:loc", NS)]
@@ -42,12 +42,22 @@ class Document(HTMLParser):
 checks=[]
 def check(ok,label):
     checks.append(bool(ok)); print(("PASS " if ok else "FAIL ")+label)
+
 def registry():
     """Package the exact current skill; ZIP paths are flat relative to SKILL.md."""
     directory=ROOT/".well-known/agent-skills"
     directory.mkdir(parents=True,exist_ok=True)
-    archive=directory/"banglabolo.zip"
-    allowed=["SKILL.md","LICENSE","scripts/check_punctuation.py","references/natural-bangla.md","references/chat-expressions.md","references/region-usage.md","references/contextual-decisions.md"]
+    archive=directory/"bangla-humanizer.zip"
+    allowed=[
+        "SKILL.md",
+        "LICENSE",
+        "scripts/check_punctuation.py",
+        "references/bd-composition.md",
+        "references/contextual-decisions.md",
+        "references/natural-bangla.md",
+        "references/chat-expressions.md",
+        "references/region-usage.md",
+    ]
     with zipfile.ZipFile(archive,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
         for rel in sorted(allowed):
             info=zipfile.ZipInfo(rel,date_time=(2020,1,1,0,0,0))
@@ -56,10 +66,10 @@ def registry():
             z.writestr(info,Path(rel).read_bytes())
     description=next(s.split(": ",1)[1] for s in Path("SKILL.md").read_text(encoding="utf-8").splitlines() if s.startswith("description: "))
     digest="sha256:"+hashlib.sha256(archive.read_bytes()).hexdigest()
-    index={"$schema":"https://schemas.agentskills.io/discovery/0.2.0/schema.json","skills":[{"name":"banglabolo","type":"archive","description":description,"url":"banglabolo.zip","digest":digest}]}
+    index={"$schema":"https://schemas.agentskills.io/discovery/0.2.0/schema.json","skills":[{"name":"bangla-humanizer","type":"archive","description":description,"url":"bangla-humanizer.zip","digest":digest}]}
     (directory/"index.json").write_text(json.dumps(index,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     with zipfile.ZipFile(archive) as z:
-        check(sorted(z.namelist())==sorted(allowed),"registry archive contains only seven allowlisted skill files")
+        check(sorted(z.namelist())==sorted(allowed),"registry archive contains only eight allowlisted skill files")
         check(all(z.read(p)==Path(p).read_bytes() for p in allowed),"registry archive exactly matches source files")
     check(index["skills"][0]["digest"]=="sha256:"+hashlib.sha256(archive.read_bytes()).hexdigest(),"registry archive SHA-256 digest")
     print("AGENT SKILL REGISTRY",digest,archive.stat().st_size,"bytes")
@@ -67,7 +77,7 @@ def registry():
 
 def audit():
     titles=set(); descriptions=set(); digest={}; docs={}
-    check(len(URLS)==len(set(URLS))==13,"13 distinct canonical URLs in sitemap")
+    check(len(URLS)==len(set(URLS))==17,"17 distinct canonical URLs in sitemap")
     for url in URLS:
         check(url.startswith(BASE),"project-scope URL: "+url)
         path=disk(url)
@@ -91,31 +101,34 @@ def audit():
             target=urljoin(current,href).split("#",1)[0].split("?",1)[0]
             if target in docs and target not in reached:reached.add(target);pending.append(target)
     check(reached==set(URLS),"all canonical pages reachable by static HTML links")
-    for rel in ("SKILL.md","references/natural-bangla.md","references/chat-expressions.md","references/region-usage.md","references/contextual-decisions.md"):
+    for rel in ("SKILL.md","references/bd-composition.md","references/natural-bangla.md","references/chat-expressions.md","references/region-usage.md","references/contextual-decisions.md"):
         check((ROOT/rel).read_bytes()==Path(rel).read_bytes(),"exact source mirror: "+rel)
     for name in ("skill.json","examples.json"):
-        check(bool(json.loads((ROOT/name).read_text())),"valid "+name)
-    check(len(json.loads((ROOT/"examples.json").read_text())["examples"])==9,"nine curated examples")
-    check("not independently" in (ROOT/"examples.json").read_text(),"examples not mislabeled as independent evidence")
-    check((ROOT/(KEY+".txt")).read_text().strip()==KEY,"IndexNow ownership key")
-    check("User-agent: *" in (ROOT/"robots.txt").read_text(),"project open-crawl preference")
-    challenge=json.loads((ROOT/"evaluation/challenge.json").read_text())
+        check(bool(json.loads((ROOT/name).read_text(encoding="utf-8"))),"valid "+name)
+    check(len(json.loads((ROOT/"examples.json").read_text(encoding="utf-8"))["examples"])==9,"nine curated examples")
+    check("not independently" in (ROOT/"examples.json").read_text(encoding="utf-8"),"examples not mislabeled as independent evidence")
+    check((ROOT/(KEY+".txt")).read_text(encoding="utf-8").strip()==KEY,"IndexNow ownership key")
+    check("User-agent: *" in (ROOT/"robots.txt").read_text(encoding="utf-8"),"project open-crawl preference")
+    check("## When to use" in (ROOT/"llms.txt").read_text(encoding="utf-8"),"llms.txt includes agent when-to-use guidance")
+    challenge=json.loads((ROOT/"evaluation/challenge.json").read_text(encoding="utf-8"))
     check(len(challenge["cases"])==len({c["id"] for c in challenge["cases"]})==20,"20 unique writing challenge prompts")
     check(all(c["task"] and c["input"] and c["invariant"] for c in challenge["cases"]),"all challenge prompts have explicit criteria")
     registry_digest=registry()
     print(f"DISCOVERY GATE: {sum(checks)}/{len(checks)} checks passed")
     if not all(checks):sys.exit(1)
-    (ROOT/"discovery-manifest.json").write_text(json.dumps({"pages":digest,"skillRegistryDigest":registry_digest},indent=2)+"\n")
+    (ROOT/"discovery-manifest.json").write_text(json.dumps({"pages":digest,"skillRegistryDigest":registry_digest},indent=2)+"\n",encoding="utf-8")
 
-def fetch(url,agent="BanglaBolo-Discovery-Audit"):
+def fetch(url,agent="BanglaHumanizer-Discovery-Audit"):
     with urlopen(Request(url,headers={"User-Agent":agent,"Cache-Control":"no-cache"}),timeout=15) as r:
         return r.read()
+
 def snapshot():
     try: previous=json.loads(fetch(BASE+"discovery-manifest.json"))["pages"]
     except Exception: previous={}
-    Path("/tmp/banglabolo-previous-discovery.json").write_text(json.dumps(previous))
+    Path("/tmp/bangla-humanizer-previous-discovery.json").write_text(json.dumps(previous),encoding="utf-8")
+
 def submit():
-    expected=json.loads((ROOT/"discovery-manifest.json").read_text())
+    expected=json.loads((ROOT/"discovery-manifest.json").read_text(encoding="utf-8"))
     for i in range(8):
         try:
             live=json.loads(fetch(BASE+"discovery-manifest.json?revision="+hashlib.sha256((ROOT/"discovery-manifest.json").read_bytes()).hexdigest()[:12]))
@@ -123,7 +136,7 @@ def submit():
         except Exception:pass
         time.sleep(8)
     else:raise RuntimeError("Latest discovery manifest not yet publicly visible; no notification submitted")
-    old=json.loads(Path("/tmp/banglabolo-previous-discovery.json").read_text())
+    old=json.loads(Path("/tmp/bangla-humanizer-previous-discovery.json").read_text(encoding="utf-8"))
     changed=[u for u,h in expected["pages"].items() if old.get(u)!=h]
     for u in URLS:
         raw=fetch(u+"?discovery="+expected["pages"][u][:12])

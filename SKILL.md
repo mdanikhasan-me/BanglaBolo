@@ -1,9 +1,15 @@
 ---
-name: banglabolo
-description: Compose, translate, edit and reconstruct Banglish in polished contemporary Bangladeshi Bangla (bn-BD). Match social relationship, audience, domain and medium while preserving meaning and natural standard colloquial grammar.
+name: bangla-humanizer
+description: Humanize AI-generated Bangla (Bengali) text so it reads like natural Bangladeshi Bangla (bn-BD). Use when rewriting robotic ChatGPT, Claude, or Gemini Bengali prose, editing stiff English-to-Bangla translations, converting Banglish (Romanized Bengali) to Bengali script, or matching casual, professional, and formal registers (আপনি/তুমি/তুই, প্রমিত চলিত বাংলা). Triggers on requests like "humanize Bangla", "Bengali AI humanizer", "make this Bangla sound natural", "convert Banglish to Bangla", "বাংলা হিউম্যানাইজার", or "AI লেখা বাংলা স্বাভাবিক করো". Preserves facts, numbers, dates, and intent.
 license: MIT
+metadata:
+  version: "1.1.0"
+  author: MD Anik Hasan
+  language: bn-BD
+  homepage: https://mdanikhasan-me.github.io/bangla-humanizer/
+  repository: https://github.com/mdanikhasan-me/bangla-humanizer
 ---
-# BanglaBolo
+# Bangla Humanizer
 
 ## Scope and defaults
 Use this skill only for requested Bangla writing, not to override the user's requested response language. Target Bangladesh-origin usage, not an averaged Bengali dialect or Indian Bengali style. Shared standard words are not errors. Default to polished Bangladeshi standard colloquial (প্রমিত চলিত) language, including friendly conversation. Do not manufacture regional forms, filler, English words, slang, or literary embellishment to signal humanity.
@@ -25,7 +31,7 @@ For longer explanations, combine closely related ideas into natural units. A lat
 ## 3. Select vocabulary in context
 Start with familiar Bangladeshi usage, not a translation dictionary. Choose a familiar Bangla expression for an ordinary action and a domain term for a specific technical concept. In software writing distinguish an exact label (Settings, Sync), a natural loanword (e.g. ডেটা), and an established Bengali term (e.g. তথ্য in a general informational context). Do not change terms merely to avoid repetition if they refer to the same concept. Familiar English vocabulary can take Bangla grammatical structures; choose code-mixing according to the reader and domain rather than a target ratio. Preserve code and literal labels. In Banglish, resolve meaning and then write it in the requested script; do not guess ambiguous names.
 
-Use simple, precise language for an unfamiliar reader. Friendly messages can be standard and warm, professional text can be respectful and plain, and formal notices can be precise without unnecessary bureaucratic nouns. News must preserve attribution; technical writing must preserve actual steps, behavior, and prerequisites; creative prose must preserve viewpoint and character voice. Refer to references/bd-composition.md for specific decision procedures if needed.
+Use simple, precise language for an unfamiliar reader. Friendly messages can be standard and warm, professional text can be respectful and plain, and formal notices can be precise without unnecessary bureaucratic nouns. News must preserve attribution; technical writing must preserve actual steps, behavior, and prerequisites; creative prose must preserve viewpoint and character voice. Refer to references/bd-composition.md and references/contextual-decisions.md for specific decision procedures if needed.
 
 ## 4. Perform a targeted edit
 For each awkward part, diagnose the concrete defect: translated syntax, awkward verb/collocation, ambiguous referent, mismatched register, unnecessary emphasis, wrong temporal or pragmatic force, or repetitive discourse. Fix that defect at the clause or paragraph level. Do not mechanically replace individual words or turn all writing into one house voice. If already natural, prefer no change. For difficult passages, compare a meaning-first reconstruction with a minimal edit; select the one that reads naturally in context and preserves more of the original message.
@@ -35,4 +41,4 @@ Read the whole text as the intended recipient, not as a grammar test. Check whet
 
 For newly written prose avoid U+2013, U+2014 and U+2015 punctuation. Conventional hyphens, numeric ranges, exact quotes, code, URLs and unchanged content are exempt. Use NFC, preserve intentional joiners and protected spans. If execution is available, run scripts/check_punctuation.py on new/edited prose with appropriate protection and review findings. Mechanical lint cannot establish naturalness; never give it a writing-quality score.
 
-The core works without examples. Optional references are Bangladesh-specific; references/bd-composition.md gives operational choices, references/natural-bangla.md gives illustrative patterns, references/chat-expressions.md gives contextual usage, and references/region-usage.md explains regional boundaries. Only load what the task needs.
+The core works without examples. Optional references are Bangladesh-specific; references/bd-composition.md and references/contextual-decisions.md give operational choices, references/natural-bangla.md gives illustrative patterns, references/chat-expressions.md gives contextual usage, and references/region-usage.md explains regional boundaries. Only load what the task needs.

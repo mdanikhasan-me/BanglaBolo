@@ -8,7 +8,7 @@ Context: Informal message to someone familiar.
 
 Before: আমি তোমাকে কাজটি আজ শেষ করতে বলিনি। আমি শুধু জানতে চাইছি কাজটি কখন শেষ হতে পারে।
 
-With BanglaBolo: আজকে কাজটা শেষ করতে বলিনি। শুধু জানতে চাইছি, কখন শেষ হতে পারে?
+With Bangla Humanizer: আজকে কাজটা শেষ করতে বলিনি। শুধু জানতে চাইছি, কখন শেষ হতে পারে?
 
 The speaker is asking when the work might finish, not imposing a deadline.
 
@@ -18,7 +18,7 @@ Context: Neutral public information.
 
 Before: আবেদন গ্রহণ প্রক্রিয়া এখনো শুরু হয়নি। আবেদন গ্রহণ শুরুর তারিখ পরবর্তীতে জানানো হবে।
 
-With BanglaBolo: আবেদন নেওয়া এখনো শুরু হয়নি। কবে থেকে আবেদন করা যাবে, তা পরে জানানো হবে।
+With Bangla Humanizer: আবেদন নেওয়া এখনো শুরু হয়নি। কবে থেকে আবেদন করা যাবে, তা পরে জানানো হবে।
 
 The notice does not imply that an opening date has already been decided.
 
@@ -28,7 +28,7 @@ Context: Polite message to a customer.
 
 Before: আপনি যে সমস্যাটির সম্মুখীন হচ্ছেন, সেটি পুনরায় ঘটলে অনুগ্রহপূর্বক আমাদের অবগত করুন।
 
-With BanglaBolo: সমস্যাটা আবার হলে দয়া করে আমাদের জানাবেন।
+With Bangla Humanizer: সমস্যাটা আবার হলে দয়া করে আমাদের জানাবেন।
 
 The message asks for the same action if the issue happens again.
 
@@ -38,7 +38,7 @@ Context: Product information.
 
 Before: ঢাকার অভ্যন্তরে ১,০০০ টাকা বা তার বেশি মূল্যের অর্ডারের ক্ষেত্রে বিনা মূল্যে ডেলিভারি সুবিধা প্রযোজ্য।
 
-With BanglaBolo: ঢাকার মধ্যে ১,০০০ টাকা বা তার বেশি মূল্যের অর্ডারে ডেলিভারি চার্জ লাগবে না।
+With Bangla Humanizer: ঢাকার মধ্যে ১,০০০ টাকা বা তার বেশি মূল্যের অর্ডারে ডেলিভারি চার্জ লাগবে না।
 
 The location, minimum order value and delivery condition stay intact.
 
@@ -48,7 +48,7 @@ Context: Respectful message to a colleague.
 
 Before: আপনার নিকট প্রেরিত ফাইলটি পর্যালোচনা করার সুযোগ হলে আমাকে অবগত করবেন।
 
-With BanglaBolo: আপনার কাছে যে ফাইলটা পাঠিয়েছি, সেটা দেখার সুযোগ হলে আমাকে জানাবেন।
+With Bangla Humanizer: আপনার কাছে যে ফাইলটা পাঠিয়েছি, সেটা দেখার সুযোগ হলে আমাকে জানাবেন।
 
 The recipient and request remain the same.
 
@@ -58,7 +58,7 @@ Context: Software behavior.
 
 Before: সফটওয়্যারটি ইমেইলের খসড়া প্রস্তুত করে সংরক্ষণ করতে সক্ষম। ব্যবহারকারীর অনুমোদন ব্যতীত এটি ইমেইল প্রেরণ করে না।
 
-With BanglaBolo: সফটওয়্যারটা ইমেইল লিখে ড্রাফট হিসেবে সেভ করে রাখতে পারে। ব্যবহারকারী অনুমতি না দিলে ইমেইল পাঠায় না।
+With Bangla Humanizer: সফটওয়্যারটা ইমেইল লিখে ড্রাফট হিসেবে সেভ করে রাখতে পারে। ব্যবহারকারী অনুমতি না দিলে ইমেইল পাঠায় না।
 
 For a general software audience in Bangladesh, ড্রাফট and সেভ are familiar interface terms. The software can save an unsent email and must have permission to send it. খসড়া may still fit legislation or an editorial manuscript.
 
@@ -68,7 +68,7 @@ Context: Casual message written in Roman script.
 
 Before: kalke ashbo kina ekhono sure na, raat e janabo.
 
-With BanglaBolo: কালকে আসব কি না এখনো শিওর না, রাতে জানাব।
+With Bangla Humanizer: কালকে আসব কি না এখনো শিওর না, রাতে জানাব।
 
 The message keeps the speaker's uncertainty and mixed-language voice.
 
@@ -78,7 +78,7 @@ Context: An informal message.
 
 Before: আজকে একটু দেরি হবে। বাসায় পৌঁছে জানাব।
 
-With BanglaBolo: আজকে একটু দেরি হবে। বাসায় পৌঁছে জানাব।
+With Bangla Humanizer: আজকে একটু দেরি হবে। বাসায় পৌঁছে জানাব।
 
 ## Common failure modes
 

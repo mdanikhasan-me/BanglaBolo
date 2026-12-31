@@ -28,17 +28,13 @@ if original.is_file():
     # Fast-start remux only. Preserve the exact video and audio streams.
     ffmpeg("-i", original, "-map", "0:v:0", "-map", "0:a?", "-c", "copy", "-movflags", "+faststart", film)
 else:
-    # Duplicate frames for compatible cadence; do not synthesize distorted text or pretend this is the 60fps master.
     ffmpeg("-ignore_loop", "1", "-i", source, "-t", f"{duration:.3f}", "-vf",
            "fps=30",
            "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "10", "-pix_fmt", "yuv420p", "-movflags", "+faststart", film)
-# The original MP4 is the primary source. Produce a compatibility fallback
-# without delaying the entire deployment with a slow archival VP9 encode.
 ffmpeg("-i", film, "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "18", "-deadline", "realtime", "-cpu-used", "8", "-row-mt", "1", "-c:a", "libopus", "-b:a", "160k", webm)
 meta = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(film)]))
 video_info = next(s for s in meta["streams"] if s["codec_type"] == "video")
 width, height = video_info["width"], video_info["height"]
-# Content-addressed names prevent stale CDN byte ranges from mixing builds.
 film_name = "montage-" + hashlib.sha256(film.read_bytes()).hexdigest()[:12] + ".mp4"
 webm_name = "montage-" + hashlib.sha256(webm.read_bytes()).hexdigest()[:12] + ".webm"
 has_audio = any(s["codec_type"] == "audio" for s in meta["streams"])
@@ -53,9 +49,6 @@ if original.is_file():
     assert stream_hash(original) == stream_hash(film), "Original encoded streams changed"
     print("Original video and audio stream SHA-256 hashes match the primary published MP4.")
 ffmpeg("-ss", min(17.8, duration - 0.1), "-i", film, "-frames:v", "1", "-q:v", "2", poster)
-# Offline ambient envelope: sample full-frame illumination, not just the edges.
-# A weighted temporal window prevents white flashes and abrupt dark cuts from
-# repeatedly extinguishing the surrounding light. No browser pixel readback.
 raw = subprocess.check_output(["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", str(film), "-vf", "fps=4,scale=16:9:flags=area", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"])
 samples = []
 stride = 16 * 9 * 3
@@ -71,8 +64,6 @@ weights = [1, 2, 3, 4, 5, 4, 3, 2, 1]
 for i in range(len(samples)):
     envelope = [sum(w*samples[max(0,min(len(samples)-1,i+j-4))][c] for j,w in enumerate(weights))/sum(weights) for c in range(3)]
     light, red, warm = envelope
-    # Keep a persistent warm red bed during darker frames; ivory light is
-    # intentionally bounded so the headline remains legible.
     target = [min(.32,.17+red*.60+light*.02),min(.12,.035+light*.085),min(.15,.05+warm*.28)]
     if frames:
         target = [max(prev-.022,min(prev+.022,value)) for prev,value in zip(frames[-1],target)]
@@ -88,7 +79,7 @@ point = '<div class="demo" data-od-id="terminal">'
 if hero not in html or point not in html:
     raise RuntimeError("Hero or terminal missing")
 montage = """<figure class="montage" id="showcase"><div class="film-matte" id="film-matte"><div class="montage-screen">
-<video id="montage-video" controls controlslist="nodownload noremoteplayback" disablepictureinpicture playsinline muted preload="none" poster="assets/montage-poster.jpg" width="__FILM_WIDTH__" height="__FILM_HEIGHT__" data-has-audio="__FILM_AUDIO__" data-source-fps="__FILM_FPS__" data-source-master="__FILM_MASTER__" aria-label="BanglaBolo short film"><source src="assets/montage.mp4" type="video/mp4"><source src="assets/montage.webm" type="video/webm">Your browser does not support video playback.</video></div></div>
+<video id="montage-video" controls controlslist="nodownload noremoteplayback" disablepictureinpicture playsinline muted preload="none" poster="assets/montage-poster.jpg" width="__FILM_WIDTH__" height="__FILM_HEIGHT__" data-has-audio="__FILM_AUDIO__" data-source-fps="__FILM_FPS__" data-source-master="__FILM_MASTER__" aria-label="Bangla Humanizer short film"><source src="assets/montage.mp4" type="video/mp4"><source src="assets/montage.webm" type="video/webm">Your browser does not support video playback.</video></div></div>
 <div class="film-toolbar" id="film-toolbar" hidden>
 <button type="button" id="film-play" aria-label="Play film"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="film-icon" d="M8 5v14l11-7z"/></svg><span>Play</span></button>
 <label class="sr-only" for="film-progress">Film position</label><input id="film-progress" type="range" min="0" max="1000" step="1" value="0" aria-label="Film position">
@@ -109,15 +100,15 @@ webm.rename(public / webm_name)
 film = public / film_name
 html = html.replace("</head>", '<link rel="preload" as="image" href="assets/montage-poster.jpg" fetchpriority="high"></head>', 1)
 page.write_text(html, encoding="utf-8")
-# Exact published skill and references stay synchronized with their source.
-for rel in ("SKILL.md", "references/natural-bangla.md", "references/chat-expressions.md", "references/region-usage.md","references/contextual-decisions.md"):
+# Exact published skill and all five references stay synchronized with their source.
+for rel in ("SKILL.md", "references/bd-composition.md", "references/natural-bangla.md", "references/chat-expressions.md", "references/region-usage.md", "references/contextual-decisions.md"):
     dest = root / rel
     dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(rel, dest)
 watch = root / "watch" / "index.html"
 if watch.is_file():
-    base = "https://mdanikhasan-me.github.io/BanglaBolo/"
-    video_schema = {"@context":"https://schema.org","@type":"VideoObject","@id":base+"watch/#video","name":"BanglaBolo introduction","description":"Short film introducing the BanglaBolo Bengali writing skill and example rewrites.","thumbnailUrl":[base+"assets/montage-poster.jpg"],"uploadDate":"2026-12-06","duration":"PT19.2S","contentUrl":base+"assets/"+film_name,"inLanguage":"en"}
+    base = "https://mdanikhasan-me.github.io/bangla-humanizer/"
+    video_schema = {"@context":"https://schema.org","@type":"VideoObject","@id":base+"watch/#video","name":"Bangla Humanizer introduction","description":"Short film introducing the Bangla Humanizer Bangladeshi Bengali writing skill and before-and-after examples.","thumbnailUrl":[base+"assets/montage-poster.jpg"],"uploadDate":"2026-12-06","duration":"PT19.2S","contentUrl":base+"assets/"+film_name,"inLanguage":"en"}
     watch_html = watch.read_text(encoding="utf-8").replace("__WATCH_MP4__", film_name).replace("__WATCH_WEBM__", webm_name)
     watch_html = watch_html.replace("</head>", '<script type="application/ld+json">'+json.dumps(video_schema)+'</script></head>', 1)
     watch.write_text(watch_html, encoding="utf-8")

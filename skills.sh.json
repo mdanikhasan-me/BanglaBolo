@@ -3,10 +3,10 @@
   "notGrouped": "bottom",
   "groupings": [
     {
-      "title": "Bengali writing",
-      "description": "Natural Bangladeshi Bengali editing, translation and Banglish conversion.",
+      "title": "Bangla humanizer and Bengali writing",
+      "description": "Humanize AI-generated Bengali text, edit translations, and convert Banglish into natural Bangladeshi Bangla (bn-BD).",
       "skills": [
-        "banglabolo"
+        "bangla-humanizer"
       ]
     }
   ]

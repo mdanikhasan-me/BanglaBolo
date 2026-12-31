@@ -1,16 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mdanikhasan-me.github.io/BanglaBolo/</loc></url>
-  <url><loc>https://mdanikhasan-me.github.io/BanglaBolo/bangla-humanizer/</loc></url>
-  <url><loc>https://mdanikhasan-me.github.io/BanglaBolo/banglish-to-bangla/</loc></url>
-  <url><loc>https://mdanikhasan-me.github.io/BanglaBolo/bangla-writing-examples/</loc></url>
-  <url><loc>https://mdanikhasan-me.github.io/BanglaBolo/install-bangla-writing-skill/</loc></url>
-  <url><loc>https://mdanikhasan-me.github.io/BanglaBolo/skill-documentation/</loc></url>
-  <url><loc>https://mdanikhasan-me.github.io/BanglaBolo/natural-bangla-reference/</loc></url>
-  <url><loc>https://mdanikhasan-me.github.io/BanglaBolo/bangla-chat-expressions/</loc></url>
-  <url><loc>https://mdanikhasan-me.github.io/BanglaBolo/bangla-regional-usage/</loc></url>
-  <url><loc>https://mdanikhasan-me.github.io/BanglaBolo/evaluation/</loc></url>
-  <url><loc>https://mdanikhasan-me.github.io/BanglaBolo/watch/</loc></url>
-  <url><loc>https://mdanikhasan-me.github.io/BanglaBolo/bn/bangla-humanizer/</loc></url>
-  <url><loc>https://mdanikhasan-me.github.io/BanglaBolo/bangla-punctuation-checker/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://mdanikhasan-me.github.io/bangla-humanizer/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdanikhasan-me.github.io/bangla-humanizer/"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://mdanikhasan-me.github.io/bangla-humanizer/bn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdanikhasan-me.github.io/bangla-humanizer/"/>
+  </url>
+  <url>
+    <loc>https://mdanikhasan-me.github.io/bangla-humanizer/bn/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdanikhasan-me.github.io/bangla-humanizer/"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://mdanikhasan-me.github.io/bangla-humanizer/bn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdanikhasan-me.github.io/bangla-humanizer/"/>
+  </url>
+  <url>
+    <loc>https://mdanikhasan-me.github.io/bangla-humanizer/bangla-humanizer/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdanikhasan-me.github.io/bangla-humanizer/bangla-humanizer/"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://mdanikhasan-me.github.io/bangla-humanizer/bn/bangla-humanizer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdanikhasan-me.github.io/bangla-humanizer/bangla-humanizer/"/>
+  </url>
+  <url>
+    <loc>https://mdanikhasan-me.github.io/bangla-humanizer/bn/bangla-humanizer/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdanikhasan-me.github.io/bangla-humanizer/bangla-humanizer/"/>
+    <xhtml:link rel="alternate" hreflang="bn-BD" href="https://mdanikhasan-me.github.io/bangla-humanizer/bn/bangla-humanizer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdanikhasan-me.github.io/bangla-humanizer/bangla-humanizer/"/>
+  </url>
+  <url><loc>https://mdanikhasan-me.github.io/bangla-humanizer/bangla-ai-prompts/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://mdanikhasan-me.github.io/bangla-humanizer/banglish-to-bangla/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://mdanikhasan-me.github.io/bangla-humanizer/bangla-punctuation-checker/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://mdanikhasan-me.github.io/bangla-humanizer/bangla-writing-examples/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://mdanikhasan-me.github.io/bangla-humanizer/install-bangla-writing-skill/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://mdanikhasan-me.github.io/bangla-humanizer/mcp/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://mdanikhasan-me.github.io/bangla-humanizer/skill-documentation/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://mdanikhasan-me.github.io/bangla-humanizer/natural-bangla-reference/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://mdanikhasan-me.github.io/bangla-humanizer/bangla-chat-expressions/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://mdanikhasan-me.github.io/bangla-humanizer/bangla-regional-usage/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://mdanikhasan-me.github.io/bangla-humanizer/evaluation/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://mdanikhasan-me.github.io/bangla-humanizer/watch/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://mdanikhasan-me.github.io/bangla-humanizer/about/</loc><lastmod>2026-12-31</lastmod></url>
 </urlset>
